@@ -17,6 +17,8 @@ for c in comentarios:
     if c.get("introduccion"): intros[c["libro"]] = c["introduccion"]
 
 libros, trabajos = [], []
+# Si el título de la introducción es solo «Introducción al libro de…», la voz ya lo dijo: no se repite.
+titulo_dicho = lambda t: "" if t.startswith("Introducción") else f" {t}."
 # Cómo dice la voz el nombre de los libros con número: «1 Samuel» se leería «uno Samuel».
 DICHO = {"1SA": "Primero de Samuel", "2SA": "Segundo de Samuel"}
 INTRO_DICHA = {"1SA": "Introducción al primer libro de Samuel", "2SA": "Introducción al segundo libro de Samuel"}
@@ -26,7 +28,7 @@ for codigo in [c for c in ["GEN", "EXO", "LEV", "NUM", "DEU", "JOS", "JDG", "RUT
     caps = []
     if codigo in intros:
         trabajos.append({"id": f"INTRO-{codigo}", "partes": [
-            {"clave": "i", "voz": "guia", "campana": True, "textos": [f"{INTRO_DICHA.get(codigo, 'Introducción al libro de ' + libro['nombre'])}. {intros[codigo]['titulo']}."] + intros[codigo]["texto"].split("\n\n")}]})
+            {"clave": "i", "voz": "guia", "campana": True, "textos": [f"{INTRO_DICHA.get(codigo, 'Introducción al libro de ' + libro['nombre'])}." + titulo_dicho(intros[codigo]['titulo'])] + intros[codigo]["texto"].split("\n\n")}]})
     for c in range(1, len(libro["capitulos"]) + 1):
         items, partes = [], [{"clave": "c", "voz": "biblia", "textos": [f"{DICHO.get(codigo, libro['nombre'])}, capítulo {c}."], "pausa_larga": True}]
         for v_txt, x in libro["capitulos"][str(c)].items():
