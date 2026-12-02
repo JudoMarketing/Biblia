@@ -16,3 +16,6 @@ shots-*/
 
 # Copias de trabajo de los agentes (git worktree): no son parte del proyecto
 .claude/worktrees/
+
+# Fuentes bajadas para cotejar el texto (eBible, BibleGateway, wordproject, escaneos): se vuelven a bajar
+fuente/fuentes/

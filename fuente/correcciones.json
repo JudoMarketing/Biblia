@@ -64,5 +64,89 @@
   "antes": "¿habías vosotras",
   "despues": "¿habíais vosotras",
   "porque": "errata del texto digital; el ejemplar impreso y los demás impresos de 1909 dicen «habíais», como al comienzo del mismo versículo"
+ },
+ {
+  "ref": "1 Samuel 11:12, 12:12 y 17:19",
+  "antes": "lo que decían; rey de lo hijos; todos lo de Israel",
+  "despues": "los que decían; rey de los hijos; todos los de Israel",
+  "porque": "erratas de las fuentes digitales; el ejemplar impreso y los demás impresos de 1909 (Madrid 1911 y 1914, Buenos Aires 1953) dicen «los»"
+ },
+ {
+  "ref": "1 Samuel 18:7",
+  "antes": "las mujeres que danzaba",
+  "despues": "las mujeres que danzaban",
+  "porque": "el ejemplar impreso, los demás impresos de 1909 y wordproject dicen «danzaban»"
+ },
+ {
+  "ref": "1 Samuel 20:31",
+  "antes": "tráemelo",
+  "despues": "traémelo",
+  "porque": "así lo escriben el ejemplar impreso, los demás impresos de 1909 y BibleGateway"
+ },
+ {
+  "ref": "1 Samuel 23:29 a 24:22",
+  "antes": "numeración hebrea (24:1 empezaba en «ENTONCES David subió de allí» y el 23:29 estaba vacío)",
+  "despues": "numeración de la edición de 1909",
+  "porque": "se ordenó como en el ejemplar impreso, que pone ese versículo en 23:29 y empieza el capítulo 24 en «Y COMO Saúl volvió»; no cambia ninguna palabra"
+ },
+ {
+  "ref": "1 Samuel 28:10",
+  "antes": "Entoces",
+  "despues": "Entonces",
+  "porque": "errata de las fuentes digitales; el ejemplar impreso y los demás impresos de 1909 dicen «Entonces»"
+ },
+ {
+  "ref": "2 Samuel 2:8",
+  "antes": "general de ejército",
+  "despues": "general del ejército",
+  "porque": "el ejemplar impreso y los demás impresos de 1909 dicen «del»"
+ },
+ {
+  "ref": "2 Samuel 8:17",
+  "antes": "Ahitud",
+  "despues": "Ahitub",
+  "porque": "errata de los impresos antiguos (Madrid 1911 y 1914, Buenos Aires 1953) que pasó a las fuentes digitales; el ejemplar impreso dice «Ahitub»; es el padre de Sadoc, y Ahilud es el padre de Josaphat en el versículo anterior"
+ },
+ {
+  "ref": "2 Samuel 13:17",
+  "antes": "que le servía dijo:",
+  "despues": "que le servía, díjole:",
+  "porque": "el ejemplar impreso y los demás impresos de 1909 dicen «servía, díjole»"
+ },
+ {
+  "ref": "2 Samuel 14:14",
+  "antes": "excluído",
+  "despues": "excluido",
+  "porque": "así lo escriben el ejemplar impreso, los demás impresos de 1909 y BibleGateway"
+ },
+ {
+  "ref": "2 Samuel 17:25",
+  "antes": "Abigail",
+  "despues": "Abigal",
+  "porque": "el ejemplar impreso y los demás impresos de 1909 dicen «Abigal», como el texto hebreo en este versículo; las fuentes digitales lo habían cambiado por Abigail"
+ },
+ {
+  "ref": "2 Samuel 18:26",
+  "antes": "Éste también es mensajero",
+  "despues": "Este también es mensajero",
+  "porque": "así lo escriben el ejemplar impreso, los demás impresos de 1909 y BibleGateway, como en el resto del texto"
+ },
+ {
+  "ref": "2 Samuel 20:16",
+  "antes": "se llegue á acá",
+  "despues": "se llegue acá",
+  "porque": "el ejemplar impreso y los demás impresos de 1909 no tienen esa «á»"
+ },
+ {
+  "ref": "2 Samuel 20:24",
+  "antes": "Ahillud",
+  "despues": "Ahilud",
+  "porque": "errata de los impresos antiguos que pasó a las fuentes digitales; el ejemplar impreso dice «Ahilud», como la misma revisión de 1909 en 2 Samuel 8:16"
+ },
+ {
+  "ref": "2 Samuel 20:25 y 26",
+  "antes": "el 25 terminaba en «é Ira Jaireo fué un jefe principal cerca de David» y el 26 estaba vacío",
+  "despues": "26 E Ira Jaireo fué un jefe principal cerca de David.",
+  "porque": "se ordenó como en el ejemplar impreso, que lo pone como versículo 26; no cambia ninguna palabra"
  }
 ]
