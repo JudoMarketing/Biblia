@@ -2,7 +2,7 @@
 import { chromium } from "playwright";
 const BASE = process.env.BASE ?? "http://127.0.0.1:8801/index.html";
 const DIR = process.env.DIR ?? "shots-biblia3";
-const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium-1194/chrome-linux/chrome", args: ["--autoplay-policy=no-user-gesture-required"] });
+const b = await chromium.launch({ executablePath: process.env.CHROMIUM ?? "/opt/pw-browsers/chromium", args: ["--autoplay-policy=no-user-gesture-required"] });
 const errores = [];
 const fallos = [];
 const comprobar = (ok, que) => { console.log((ok ? "  ok  " : "  MAL ") + que); if (!ok) fallos.push(que); };

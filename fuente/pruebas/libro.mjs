@@ -2,7 +2,7 @@
 // la página izquierda en pantallas anchas, y que el avance guardado sigue igual (servidor de prueba en :8802).
 import { chromium } from "playwright";
 const BASE = process.env.BASE ?? "http://127.0.0.1:8802/index.html";
-const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium-1194/chrome-linux/chrome" });
+const b = await chromium.launch({ executablePath: process.env.CHROMIUM ?? "/opt/pw-browsers/chromium" });
 const fallos = [], errores = [];
 const ok = (c, q) => { console.log((c ? "  ok  " : "  MAL ") + q); if (!c) fallos.push(q); };
 async function pagina(opciones, url = BASE) {

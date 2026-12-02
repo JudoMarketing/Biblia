@@ -1,7 +1,7 @@
 // Prueba del avance guardado con el teléfono: dos "aparatos" (contextos sin nada en común) con el mismo número.
 import { chromium } from "playwright";
 const BASE = "http://127.0.0.1:8802/index.html";
-const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium-1194/chrome-linux/chrome", args: ["--autoplay-policy=no-user-gesture-required"] });
+const b = await chromium.launch({ executablePath: process.env.CHROMIUM ?? "/opt/pw-browsers/chromium", args: ["--autoplay-policy=no-user-gesture-required"] });
 const fallos = [], errores = [];
 const ok = (c, q) => { console.log((c ? "  ok  " : "  MAL ") + q); if (!c) fallos.push(q); };
 const espia = () => { const O = window.Audio; window.Audio = function (...a) { const x = new O(...a); window.__audio = x; return x; }; window.Audio.prototype = O.prototype; };

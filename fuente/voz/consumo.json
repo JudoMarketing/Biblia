@@ -163,6 +163,22 @@
      ]
     }
    ]
+  },
+  "2026-12": {
+   "caracteres": 36114,
+   "registros": [
+    {
+     "fecha": "2026-12-02 15:52 UTC",
+     "caracteres": 36114,
+     "audios": [
+      "INTRO-RUT",
+      "RUT-01",
+      "RUT-02",
+      "RUT-03",
+      "RUT-04"
+     ]
+    }
+   ]
   }
  }
 }

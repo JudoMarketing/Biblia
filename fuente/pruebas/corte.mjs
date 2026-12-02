@@ -7,7 +7,7 @@
 // 6. Si la persona pausó, que vuelva la señal no la hace sonar.
 import { chromium } from "playwright";
 const BASE = process.env.BASE ?? "http://127.0.0.1:8802/index.html";
-const b = await chromium.launch({ executablePath: "/opt/pw-browsers/chromium-1194/chrome-linux/chrome", args: ["--autoplay-policy=no-user-gesture-required"] });
+const b = await chromium.launch({ executablePath: process.env.CHROMIUM ?? "/opt/pw-browsers/chromium", args: ["--autoplay-policy=no-user-gesture-required"] });
 const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce", serviceWorkers: "block" });
 await ctx.addInitScript(() => {
   const O = window.Audio; window.Audio = function (...a) { const x = new O(...a); window.__audio = x; return x; }; window.Audio.prototype = O.prototype;
