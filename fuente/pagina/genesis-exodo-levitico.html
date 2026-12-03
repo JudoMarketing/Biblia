@@ -186,6 +186,8 @@ button { font: inherit; color: inherit; }
 .sep-JOS { --color: #5d4a8a; }
 .sep-JDG { --color: #2d7d74; }
 .sep-RUT { --color: #9a4a6a; }
+.sep-1SA { --color: #8a6d1e; }
+.sep-2SA { --color: #44607a; }
 /* Si los separadores no caben entre la barra de arriba y el reproductor, van con el nombre corto */
 .separadores.compactos .separador .largo { display: none; }
 .separadores.compactos .separador .corto { display: inline; }
@@ -385,14 +387,15 @@ dialog::backdrop { background: rgba(15, 8, 3, 0.6); }
 .tomo-hojas strong { font-family: var(--f-titulo); font-weight: 500; font-size: calc(var(--w) * 0.1); line-height: 1.1; text-wrap: balance; }
 .tomo-hojas strong::after { content: "❦"; display: block; margin-top: 0.4em; font-size: 0.5em; color: var(--oro); }
 .tomo-hojas small { font-family: var(--f-biblia); font-style: italic; font-size: calc(var(--w) * 0.05); color: var(--tinta-suave); }
-/* Los separadores de papel en el canto de las hojas, como en la página: asoman un poco con el libro cerrado */
+/* Los separadores de papel en el canto de las hojas, como en la página: asoman un poco con el libro cerrado.
+   Con muchos libros se achican para no salirse por debajo del libro. */
 .tomo-separadores {
-  position: absolute; top: 8%; right: calc(var(--w) * -0.045); width: calc(var(--w) * 0.08); transform: translateZ(0.5px);
+  position: absolute; top: 8%; bottom: 6%; right: calc(var(--w) * -0.045); width: calc(var(--w) * 0.08); transform: translateZ(0.5px);
   display: flex; flex-direction: column; gap: calc(var(--w) * 0.014); opacity: 0; transition: opacity 0.4s;
 }
 .tomo-separadores.listos { opacity: 1; }
 .tomo-separadores i {
-  display: grid; place-items: center; height: calc(var(--w) * 0.13); border-radius: 0 calc(var(--w) * 0.022) calc(var(--w) * 0.022) 0;
+  display: grid; place-items: center; flex: 0 1 calc(var(--w) * 0.13); min-height: 0; border-radius: 0 calc(var(--w) * 0.022) calc(var(--w) * 0.022) 0;
   writing-mode: vertical-rl; font-style: normal; font-family: var(--f-titulo); font-size: calc(var(--w) * 0.034); letter-spacing: 0.06em; color: var(--tinta);
   background: linear-gradient(90deg, var(--papel-canto), var(--papel) 40%);
   box-shadow: inset calc(var(--w) * 0.013) 0 0 var(--color), 1px 1px 2px rgba(0, 0, 0, 0.35);
@@ -663,7 +666,7 @@ dialog::backdrop { background: rgba(15, 8, 3, 0.6); }
   // ---------- El libro: separadores, página izquierda y hojas que pasan
   const movimientoReducido = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Abreviaturas de los separadores, como en las Biblias impresas; solo se usan en pantallas bajas.
-  const CORTOS = { INICIO: "Inicio", GEN: "Gn", EXO: "Éx", LEV: "Lv", NUM: "Nm", DEU: "Dt", JOS: "Jos", JDG: "Jue", RUT: "Rt" };
+  const CORTOS = { INICIO: "Inicio", GEN: "Gn", EXO: "Éx", LEV: "Lv", NUM: "Nm", DEU: "Dt", JOS: "Jos", JDG: "Jue", RUT: "Rt", "1SA": "1 S", "2SA": "2 S" };
   function pintarSeparadores() {
     // Los mismos separadores, chicos, en la Biblia de la apertura (si todavía está a la vista).
     const tomo = $("tomo-separadores");
