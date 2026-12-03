@@ -14,7 +14,7 @@ Fuentes para rehacer el audio o seguir con otros libros en otra sesión. Hoy tie
 - scripts/revisar.py y scripts/citas.py: verificadores del comentario. scripts/ver.py muestra el texto de un tramo. scripts/tandas.py reparte los archivos para publicar.
 - pagina/genesis-exodo-levitico.html: la página, sin el esqueleto que agrega la publicación. El nombre del archivo quedó de cuando eran tres libros.
 
-Website (Vercel, proyecto biblia del equipo judomarketing, dominio godhome.app). Vercel publica solo con cada push a main:
+Website (Vercel, proyecto biblia del equipo judomarketing, dominio biblia.godhome.app; el DNS está en Cloudflare). Vercel publica solo con cada push a main:
 - scripts/sitio.py arma el website (página completa, manifiesto para instalarla en el teléfono, íconos, vercel.json con encabezados de seguridad) y copia sitio-api/progreso.js como api/progreso.js.
 - sitio-api/progreso.js guarda el avance de cada persona con su número de teléfono de Estados Unidos en Upstash Redis. El número no se guarda: la clave es un HMAC con PROGRESO_SECRETO. Límite de 20 números distintos cada 10 minutos por conexión.
 - scripts/publicar.sh es el camino alternativo con el CLI de Vercel: crea el secreto si falta, publica y revisa el sitio.
