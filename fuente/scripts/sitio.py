@@ -32,7 +32,7 @@ cabeza = f"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="La Biblia en voz alta, en la Reina Valera 1909, con notas y pausas de contexto histórico: de Génesis a Josué.">
+<meta name="description" content="La Biblia en voz alta, en la Reina Valera 1909, con notas y pausas de contexto histórico.">
 <meta name="robots" content="noindex">
 <meta name="progreso-servidor" content="api/progreso">
 <meta name="theme-color" content="{FONDO}">
@@ -101,6 +101,18 @@ json.dump({
     ]
 }, open(os.path.join(S, "vercel.json"), "w", encoding="utf8"), indent=1)
 open(os.path.join(S, "robots.txt"), "w").write("User-agent: *\nDisallow: /\n")
+
+# Cada audio del sitio tiene que tener sus tiempos en contenido.json; si no, la página no ofrece escucharlo.
+# Pasa si se arma el contenido sin --tiempos (python3 -I scripts/armar.py <carpeta> --tiempos).
+contenido = json.load(open(os.path.join(S, "contenido.json"), encoding="utf8"))
+con_tiempos = {"INTRO"} if contenido["intro"].get("audio") else set()
+for l in contenido["libros"]:
+    if l["intro"] and l["intro"].get("audio"): con_tiempos.add(f"INTRO-{l['id']}")
+    con_tiempos |= {f"{l['id']}-{c['n']:02d}" for c in l["capitulos"] if c.get("audio")}
+sin_tiempos = sorted(f[:-4] for f in os.listdir(os.path.join(S, "audio")) if f.endswith(".mp4") and f[:-4] not in con_tiempos)
+if sin_tiempos:
+    sys.exit(f"ERROR: {len(sin_tiempos)} audios sin tiempos en contenido.json ({', '.join(sin_tiempos[:5])}...): "
+             "arma el contenido con python3 -I scripts/armar.py <carpeta> --tiempos y vuelve a correr sitio.py")
 
 total = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(S) for f in fs)
 print(f"sitio listo en {S}: {sum(len(fs) for _, _, fs in os.walk(S))} archivos, {total / 1e6:.1f} MB")

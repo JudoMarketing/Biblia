@@ -188,6 +188,8 @@ button { font: inherit; color: inherit; }
 .sep-RUT { --color: #9a4a6a; }
 .sep-1SA { --color: #8a6d1e; }
 .sep-2SA { --color: #44607a; }
+.sep-1KI { --color: #7b2d5c; }
+.sep-2KI { --color: #5c6f2e; }
 /* Si los separadores no caben entre la barra de arriba y el reproductor, van con el nombre corto */
 .separadores.compactos .separador .largo { display: none; }
 .separadores.compactos .separador .corto { display: inline; }
@@ -666,7 +668,7 @@ dialog::backdrop { background: rgba(15, 8, 3, 0.6); }
   // ---------- El libro: separadores, página izquierda y hojas que pasan
   const movimientoReducido = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   // Abreviaturas de los separadores, como en las Biblias impresas; solo se usan en pantallas bajas.
-  const CORTOS = { INICIO: "Inicio", GEN: "Gn", EXO: "Éx", LEV: "Lv", NUM: "Nm", DEU: "Dt", JOS: "Jos", JDG: "Jue", RUT: "Rt", "1SA": "1 S", "2SA": "2 S" };
+  const CORTOS = { INICIO: "Inicio", GEN: "Gn", EXO: "Éx", LEV: "Lv", NUM: "Nm", DEU: "Dt", JOS: "Jos", JDG: "Jue", RUT: "Rt", "1SA": "1 S", "2SA": "2 S", "1KI": "1 R", "2KI": "2 R" };
   function pintarSeparadores() {
     // Los mismos separadores, chicos, en la Biblia de la apertura (si todavía está a la vista).
     const tomo = $("tomo-separadores");

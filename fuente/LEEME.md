@@ -1,11 +1,11 @@
 # Respaldo del proyecto «La Biblia en voz alta»
 
-Fuentes para rehacer el audio o seguir con otros libros en otra sesión. Hoy tiene diez libros: Génesis, Éxodo, Levítico, Números, Deuteronomio, Josué, Jueces, Rut, 1 Samuel y 2 Samuel.
+Fuentes para rehacer el audio o seguir con otros libros en otra sesión. Hoy tiene doce libros: Génesis, Éxodo, Levítico, Números, Deuteronomio, Josué, Jueces, Rut, 1 y 2 Samuel, y 1 y 2 Reyes.
 
-- texto-final.json: Reina Valera 1909 de los diez libros. Se cotejó con varias fuentes digitales (eBible, BibleGateway, wordproject) y, donde no coincidían, con un ejemplar impreso de 1909 (La Liga Bíblica, escaneado en archive.org como «santabibliaantig0000vari») y con otros tres impresos de la misma revisión (Madrid 1911 y 1914, Buenos Aires 1953; en archive.org «lasantabibliaque00unse_0», «lasantabibliaque00unse» y «lasantabibliaant00rein_0»). Desde Jueces, además, se compara todo el texto palabra por palabra con el impreso (OCR con tesseract y el de archive.org), y cada duda se mira en la imagen. correcciones.json tiene los cambios hechos al texto digital, con su motivo. Las fuentes bajadas van a fuente/fuentes, que no se sube al repositorio.
-- comentario/*.json: notas, pausas e introducciones, por tramos. Cada tramo lo escribió un agente y lo revisó otro distinto. GUIA.md es la guía de estilo con la tabla de cronología; tiene una sección por grupo de libros (Números a Josué, Jueces y Rut, 1 y 2 Samuel).
+- texto-final.json: Reina Valera 1909 de los doce libros. Se cotejó con varias fuentes digitales (eBible, BibleGateway, wordproject) y, donde no coincidían, con un ejemplar impreso de 1909 (La Liga Bíblica, escaneado en archive.org como «santabibliaantig0000vari») y con otros tres impresos de la misma revisión (Madrid 1911 y 1914, Buenos Aires 1953; en archive.org «lasantabibliaque00unse_0», «lasantabibliaque00unse» y «lasantabibliaant00rein_0»). Desde Jueces, además, se compara todo el texto palabra por palabra con el impreso (OCR con tesseract y el de archive.org), y cada duda se mira en la imagen. correcciones.json tiene los cambios hechos al texto digital, con su motivo. Las fuentes bajadas van a fuente/fuentes, que no se sube al repositorio.
+- comentario/*.json: notas, pausas e introducciones, por tramos. Cada tramo lo escribió un agente y lo revisó otro distinto. GUIA.md es la guía de estilo con la tabla de cronología; tiene una sección por grupo de libros (Números a Josué, Jueces y Rut, 1 y 2 Samuel, 1 y 2 Reyes). En Reyes, además, una pasada final buscó repeticiones entre tramos y contra los libros anteriores con scripts/repeticion.py (frases de siete palabras repetidas, dónde aparece cada dato externo, comienzos y muletillas): cada dato se cuenta una vez y después se recuerda.
 - intro-general.json: el texto de "Antes de empezar". Ya no se usa en la página.
-- scripts/armar.py: une texto y comentario en contenido.json y trabajos.json (las partes que dice cada voz).
+- scripts/armar.py: une texto y comentario en contenido.json y trabajos.json (las partes que dice cada voz). Para el sitio, siempre con --tiempos (`python3 -I fuente/scripts/armar.py fuente --tiempos`): sin eso, contenido.json no lleva los tiempos y la página no ofrece escuchar ningún capítulo. sitio.py se niega a armar el sitio si algún audio no tiene sus tiempos.
 - voz/generar.py y voz/hablar.py: la voz con caché por texto, audio AAC en .mp4 (mono, 24000 Hz, 30 kbps, codificado con PyAV) y la hora de cada parte. Antes era MP3 de 24 kbps, que cortaba los agudos.
 - Voces (octubre de 2026): Google Cloud Text-to-Speech, Chirp 3 HD en español de Estados Unidos: es-US-Chirp3-HD-Iapetus lee la Biblia (velocidad 0,95) y es-US-Chirp3-HD-Vindemiatrix es el guía (velocidad 1,0). generar.py necesita la clave en la variable GOOGLE_TTS_API_KEY, que va solo en el encabezado de cada pedido y nunca a un archivo.
 - Para generar solo algunos audios: `python3 -I fuente/voz/generar.py fuente NUM-01 NUM-02 ...`. Sin ids genera lo que falta en salida/audio y en ../sitio/audio; si un capítulo ya publicado cambió, hay que pasar su id.
@@ -14,7 +14,7 @@ Fuentes para rehacer el audio o seguir con otros libros en otra sesión. Hoy tie
 - scripts/revisar.py y scripts/citas.py: verificadores del comentario. scripts/ver.py muestra el texto de un tramo. scripts/tandas.py reparte los archivos para publicar.
 - pagina/genesis-exodo-levitico.html: la página, sin el esqueleto que agrega la publicación. El nombre del archivo quedó de cuando eran tres libros.
 
-Website (Vercel, proyecto biblia del equipo judomarketing, dominio godhome.app). Vercel publica solo con cada push a main:
+Website (Vercel, proyecto biblia del equipo judomarketing, dominio biblia.godhome.app; el DNS está en Cloudflare). Vercel publica solo con cada push a main:
 - scripts/sitio.py arma el website (página completa, manifiesto para instalarla en el teléfono, íconos, vercel.json con encabezados de seguridad) y copia sitio-api/progreso.js como api/progreso.js.
 - sitio-api/progreso.js guarda el avance de cada persona con su número de teléfono de Estados Unidos en Upstash Redis. El número no se guarda: la clave es un HMAC con PROGRESO_SECRETO. Límite de 20 números distintos cada 10 minutos por conexión.
 - scripts/publicar.sh es el camino alternativo con el CLI de Vercel: crea el secreto si falta, publica y revisa el sitio.
@@ -25,6 +25,6 @@ Website (Vercel, proyecto biblia del equipo judomarketing, dominio godhome.app).
 
 Pruebas (Playwright, en pruebas/; `npm install` ahí una vez):
 - pruebas/preparar.py arma una copia de prueba del website con el audio en MP3, porque el Chromium de Playwright no reproduce AAC. Copia también sw.js y vercel.json: scripts/servidor.py manda los mismos encabezados que Vercel, con la política de seguridad, para que las pruebas vean lo mismo que el sitio publicado. Su encabezado explica cómo levantar los dos servidores de prueba (8801 estático, 8802 con la función de avance y un Redis falso de servidor-prueba.mjs).
-- biblia-3.mjs: avance entre capítulos y libros hasta 2 Samuel 24, toques, índice, Continuar, velocidad, capturas en 360, 390, 768 y 1440.
+- biblia-3.mjs: avance entre capítulos y libros hasta 2 Reyes 25, toques, índice, Continuar, velocidad, capturas en 360, 390, 768 y 1440.
 - libro.mjs: apertura, separadores, hojas, página izquierda, portada limpia y crédito.
 - avance.mjs (avance entre dos aparatos), salto.mjs (salto entre capítulos con conexión lenta) y biblia-volver.mjs (el botón "Volver a lo que suena").
