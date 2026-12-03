@@ -1,6 +1,6 @@
 # La Biblia en voz alta
 
-Los diez primeros libros de la Biblia completos, de Génesis a 2 Samuel, en la Reina Valera 1909 (dominio público), para escuchar en voz alta. Una voz lee el texto bíblico y otra, la del guía, explica con notas y pausas de contexto histórico. Se publica en https://biblia.godhome.app (y en https://biblia-gilt.vercel.app).
+Los doce primeros libros de la Biblia completos, de Génesis a 2 Reyes, en la Reina Valera 1909 (dominio público), para escuchar en voz alta. Una voz lee el texto bíblico y otra, la del guía, explica con notas y pausas de contexto histórico. Se publica en https://biblia.godhome.app (y en https://biblia-gilt.vercel.app).
 
 Los diez tienen voz: 48,0 horas de audio.
 
