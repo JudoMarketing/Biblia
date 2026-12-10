@@ -20,10 +20,11 @@ libros, trabajos = [], []
 # Si el título de la introducción es solo «Introducción al libro de…», la voz ya lo dijo: no se repite.
 titulo_dicho = lambda t: "" if t.startswith("Introducción") else f" {t}."
 # Cómo dice la voz el nombre de los libros con número: «1 Samuel» se leería «uno Samuel».
-DICHO = {"1SA": "Primero de Samuel", "2SA": "Segundo de Samuel"}
-INTRO_DICHA = {"1SA": "Introducción al primer libro de Samuel", "2SA": "Introducción al segundo libro de Samuel"}
+DICHO = {"1SA": "Primero de Samuel", "2SA": "Segundo de Samuel", "1KI": "Primero de Reyes", "2KI": "Segundo de Reyes"}
+INTRO_DICHA = {"1SA": "Introducción al primer libro de Samuel", "2SA": "Introducción al segundo libro de Samuel",
+               "1KI": "Introducción al primer libro de los Reyes", "2KI": "Introducción al segundo libro de los Reyes"}
 contador_pausas = 0
-for codigo in [c for c in ["GEN", "EXO", "LEV", "NUM", "DEU", "JOS", "JDG", "RUT", "1SA", "2SA"] if c in texto]:
+for codigo in [c for c in ["GEN", "EXO", "LEV", "NUM", "DEU", "JOS", "JDG", "RUT", "1SA", "2SA", "1KI", "2KI"] if c in texto]:
     libro = texto[codigo]
     caps = []
     if codigo in intros:

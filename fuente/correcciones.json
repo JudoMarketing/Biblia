@@ -148,5 +148,47 @@
   "antes": "el 25 terminaba en «é Ira Jaireo fué un jefe principal cerca de David» y el 26 estaba vacío",
   "despues": "26 E Ira Jaireo fué un jefe principal cerca de David.",
   "porque": "se ordenó como en el ejemplar impreso, que lo pone como versículo 26; no cambia ninguna palabra"
+ },
+ {
+  "ref": "1 Reyes 2:32",
+  "antes": "general de ejército de Judá",
+  "despues": "general del ejército de Judá",
+  "porque": "el ejemplar impreso y los demás impresos de 1909 dicen «del», como en el mismo versículo «general del ejército de Israel»"
+ },
+ {
+  "ref": "1 Reyes 20:27",
+  "antes": "asentaron campo lo hijos de Israel",
+  "despues": "asentaron campo los hijos de Israel",
+  "porque": "errata de las fuentes digitales; el ejemplar impreso y los demás impresos de 1909 dicen «los»"
+ },
+ {
+  "ref": "1 Reyes 22:43 a 22:53",
+  "antes": "numeración hebrea (el 43 se partía en dos y el 52 y el 53 iban juntos)",
+  "despues": "numeración de la edición de 1909",
+  "porque": "se ordenó como en el ejemplar impreso; no cambia ninguna palabra"
+ },
+ {
+  "ref": "2 Reyes 10:19",
+  "antes": "un gran sacrifico",
+  "despues": "un gran sacrificio",
+  "porque": "errata de las fuentes digitales; el ejemplar impreso y los demás impresos de 1909 dicen «sacrificio»"
+ },
+ {
+  "ref": "2 Reyes 10:22",
+  "antes": "todos lo siervos de Baal",
+  "despues": "todos los siervos de Baal",
+  "porque": "errata de las fuentes digitales; el ejemplar impreso y los demás impresos de 1909 dicen «los»"
+ },
+ {
+  "ref": "2 Reyes 23:25",
+  "antes": "de todas su fuerzas",
+  "despues": "de todas sus fuerzas",
+  "porque": "errata de las fuentes digitales; el ejemplar impreso y los demás impresos de 1909 dicen «sus»"
+ },
+ {
+  "ref": "2 Reyes 24:16",
+  "antes": "A todos los hombre de guerra",
+  "despues": "A todos los hombres de guerra",
+  "porque": "errata de las fuentes digitales; el ejemplar impreso y los demás impresos de 1909 dicen «hombres»"
  }
 ]

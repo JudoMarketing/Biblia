@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publica el website en Vercel (proyecto biblia del equipo judomarketing, dominio godhome.app) y lo revisa.
+# Publica el website en Vercel (proyecto biblia del equipo judomarketing, dominio biblia.godhome.app) y lo revisa.
 #
 #   VERCEL_TOKEN=... bash fuente/scripts/publicar.sh fuente <ruta al CLI de vercel>   (desde la raíz del repositorio)
 #
@@ -37,7 +37,7 @@ fi
 echo "3. Publicar"
 URL="$(v deploy --prod --yes --archive=tgz 2> "$B/../deploy.log")"
 echo "   publicado: $URL"
-DOMINIO="https://www.godhome.app"
+DOMINIO="https://biblia.godhome.app"
 
 echo "4. Revisar el sitio publicado"
 for u in "$DOMINIO" "$URL"; do

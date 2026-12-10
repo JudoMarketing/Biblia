@@ -1,0 +1,194 @@
+{
+ "tramo": "2KI-01",
+ "libro": "2KI",
+ "desde": {
+  "cap": 1,
+  "v": 1
+ },
+ "hasta": {
+  "cap": 8,
+  "v": 29
+ },
+ "introduccion": {
+  "titulo": "Segundo de Reyes, de Eliseo al destierro",
+  "texto": "Este libro no empieza: continúa. Ocozías, hijo de Acab, empezó a reinar en las últimas líneas de Primero de Reyes, y su muerte se cuenta en el capítulo 1; Elías sigue vivo, y su despedida llega en el capítulo 2. Reyes era un solo libro, y lo que escuchaste al comenzar Primero de Reyes vale también aquí. El Talmud lo atribuye al profeta Jeremías, y muchos estudiosos lo ven como el cierre de la gran historia que va de Josué a Reyes y se mide con Deuteronomio. El libro sigue remitiendo a crónicas de las cortes que no se conservan, sigue abriendo y cerrando cada reinado con el marco que ya conoces, y las fechas siguen la cronología de Edwin Thiele.\n\nSegundo de Reyes recorre casi tres siglos, desde hacia 852 antes de Cristo hasta 561. Los capítulos 1 a 8 son sobre todo los de Eliseo, el discípulo que hereda el manto de Elías. En los capítulos 9 y 10, la revuelta de Jehú cambia la dinastía de Israel, y el 11 y el 12 se vuelven hacia Judá. Del 13 al 17, el reino del norte se debilita mientras crece Asiria, el gran imperio de Mesopotamia, hasta que Samaria cae en 722 antes de Cristo, y el capítulo 17 se detiene a explicar por qué. Desde entonces queda solo Judá. Los capítulos 18 a 20 cuentan el reinado de Ezequías y la campaña de Senaquerib, rey de Asiria, en 701, con el profeta Isaías en la escena; los capítulos 21 a 23, el largo reinado de Manasés y la reforma de Josías, cuando aparece en el templo un libro de la ley, en 622. Los capítulos 24 y 25 traen a Babilonia y a Nabucodonosor, la caída de Jerusalén y del templo en 586, o en 587 según otros, y una última escena en la corte del rey de Babilonia.\n\nAl escucharlo, conviene tener presentes algunas cosas. En estos primeros capítulos, las dos casas reales, la de Israel en el norte y la de Judá en el sur, están unidas por un matrimonio, y los nombres se repiten: los dos reinos tienen a la vez un rey llamado Joram, y cada uno tiene también su Ocozías. Las notas te dirán de cuál se trata, y también cuándo no cuadran las fechas cruzadas entre los dos reinos. Además, las historias de Eliseo tienen otro tono. Son relatos breves con gente común en el centro, una viuda con deudas, una mujer de Sunem, un general extranjero, cuatro leprosos, y muchas veces el rey de Israel aparece sin nombre. Varios estudiosos piensan que se contaban en los grupos de profetas antes de entrar en el libro, y no siempre siguen el orden del tiempo.\n\nTen presente también el mundo de alrededor. Al principio, Israel se mide con el reino arameo de Damasco; después llegan los ejércitos de Asiria y, al final, los de Babilonia, con Egipto siempre en el horizonte. Cada vez más, los reyes de Israel y de Judá aparecen también en inscripciones de esos imperios, y las pausas te las irán presentando cuando lleguen: a veces confirman el relato, y a veces lo cuentan desde el otro lado.\n\nHay también pasajes duros: fuego que cae sobre soldados, un rey que sacrifica a su hijo sobre una muralla, madres que llegan a comerse a un hijo en una ciudad sitiada, guerras con toda su crueldad. El texto los cuenta sin suavizarlos, y casi nunca dice qué pensar de ellos."
+ },
+ "notas": [
+  {
+   "cap": 1,
+   "v": 2,
+   "texto": "Baal-zebub es Baal Zebub, el dios de Ecrón, la ciudad filistea que ya conoces. Zebub quiere decir mosca, y el nombre suena a señor de las moscas; se suele explicar como una burla hebrea de Baal Zebul, Baal el príncipe, un título que aparece en los textos de Ugarit. En los evangelios, Beelzebú es el nombre del príncipe de los demonios."
+  },
+  {
+   "cap": 1,
+   "v": 8,
+   "texto": "«Varón velloso» dice en hebreo, al pie de la letra, dueño de pelo, y puede referirse a su cabello o a un manto de pelo, que según el libro de Zacarías era la ropa propia de los profetas. Por esa ropa y por su cinto de cuero, el rey reconoce a Elías con solo oír cómo era."
+  },
+  {
+   "cap": 1,
+   "v": 12,
+   "texto": "En hebreo, el relato juega con dos palabras que suenan casi igual, varón, ish, y fuego, esh: en el versículo 12 dice fuego de Dios, como respuesta al que lo llama varón de Dios. Y repite el verbo descender: el rey manda que Elías descienda, desciende el fuego, y el rey no descenderá de su lecho."
+  },
+  {
+   "cap": 1,
+   "v": 17,
+   "texto": "Este Joram es otro hijo de Acab, hermano de Ocozías, y no hay que confundirlo con Joram de Judá, el hijo de Josafat. El capítulo 3 dará otra fecha para este mismo comienzo, el año dieciocho de Josafat; la explicación más común es que Joram de Judá reinó un tiempo junto a su padre, y que aquí se cuentan sus años."
+  },
+  {
+   "cap": 2,
+   "v": 22,
+   "texto": "El manantial de Jericó, como oíste en Josué, se llama todavía fuente de Eliseo. Donde la de 1909 habla de tierra enferma y de enfermedad, el hebreo usa una palabra para lo que hace abortar o deja sin crías. La sal con que Abimelec sembró Siquem, en Jueces 9, aquí sana, y Jericó, reedificada bajo la maldición de Josué, como contó Primero de Reyes 16, recibe una bendición."
+  },
+  {
+   "cap": 2,
+   "v": 24,
+   "texto": "«Muchachos» traduce una expresión hebrea que puede designar a jóvenes y no solo a niños: es la misma con que Salomón, ya rey, se llama a sí mismo «mozo pequeño» en Primero de Reyes 3. Calvo era un insulto, y en sube puede oírse una burla de la subida de Elías al cielo, que se acaba de contar."
+  },
+  {
+   "cap": 3,
+   "v": 9,
+   "texto": "Primero de Reyes 22 dijo que «No había entonces rey en Edom», sino un gobernador; este rey de Idumea parece haber sido un vasallo de Judá, y por eso marcha con Josafat. Siete días de camino por el desierto, al sur del mar Muerto, bastaron para dejar sin agua a tres ejércitos con sus animales."
+  },
+  {
+   "cap": 3,
+   "v": 19,
+   "texto": "Deuteronomio 20 manda no talar los árboles de una ciudad sitiada: «no destruyas su arboleda metiendo en ella hacha, porque de ella comerás». Aquí Eliseo anuncia lo contrario. Unos explican que esa ley valía para las ciudades que Israel iba a habitar; otros ven una tensión que el texto no resuelve. Las piedras echadas en los campos los dejaban sin cultivo por años."
+  },
+  {
+   "cap": 3,
+   "v": 23,
+   "texto": "El agua llega sin lluvia, como dijo Eliseo; se suele pensar en una crecida que bajó de los montes de Edom, donde sí llovió, a la hora del sacrificio de la mañana. Al sol del amanecer, sobre la tierra rojiza, pareció sangre, y el hebreo juega con los sonidos: Edom suena como rojo, adom, y sangre se dice dam."
+  },
+  {
+   "cap": 4,
+   "v": 7,
+   "texto": "La ley permitía que un deudor pagara con su trabajo o con el de sus hijos, como quería cobrarse el acreedor del versículo 1, pero ponía límites: Levítico 25 manda no hacer servir como esclavo al hermano empobrecido, y Deuteronomio 15 lo deja libre al séptimo año. Sin marido, aquella viuda estaba a punto de perder también a sus hijos."
+  },
+  {
+   "cap": 4,
+   "v": 8,
+   "texto": "Esta mujer de Sunem, a la que el texto llamará la Sunamita, no es Abisag, la joven de Sunem que cuidó a David en su vejez, en Primero de Reyes 1. «Mujer principal» es en hebreo mujer grande: rica e importante."
+  },
+  {
+   "cap": 4,
+   "v": 17,
+   "texto": "«Según el tiempo de la vida» es la misma expresión con que se le anunció a Abraham, en Génesis 18, que Sara tendría un hijo, y quiere decir probablemente dentro de un año; como Sara, la Sunamita no se atreve a creerlo. Giezi, el criado de Eliseo que aparece por primera vez en este capítulo, en hebreo se llama Guejazí."
+  },
+  {
+   "cap": 4,
+   "v": 23,
+   "texto": "Se acostumbraba visitar al profeta en los días santos: la luna nueva, que marcaba el comienzo de cada mes, y el sábado. Por eso el marido no entiende el viaje. De Sunem al monte Carmelo hay unos 25 kilómetros en línea recta, al otro lado del valle de Jezreel: ella los hace a lomo de asna y con prisa."
+  },
+  {
+   "cap": 4,
+   "v": 41,
+   "texto": "Las calabazas silvestres se suelen identificar con la coloquíntida, una planta rastrera del desierto, pariente de la sandía, de fruto muy amargo, que es un purgante fuerte y en cantidad puede ser venenosa. La harina no es un remedio: el texto lo cuenta como una señal, como la sal de Jericó."
+  },
+  {
+   "cap": 4,
+   "v": 44,
+   "texto": "Las primicias, los primeros frutos de la cosecha, eran para los sacerdotes según Números 18; este hombre se las lleva al profeta. Baal-salisa estaba en la tierra de Salisa, por donde Saúl buscó las asnas de su padre en Primero de Samuel 9. El evangelio de Juan cuenta que Jesús alimentó a una multitud con cinco panes de cebada, y que también sobró."
+  },
+  {
+   "cap": 6,
+   "v": 23,
+   "texto": "Dotán, donde los hermanos de José lo vendieron, estaba unos 15 kilómetros al norte de Samaria, y los carros de fuego que ve el criado recuerdan los de la partida de Elías. En aquellas guerras, los cautivos solían morir o ser vendidos como esclavos; aquí el rey llama padre a Eliseo, y el profeta manda darles de comer y dejarlos ir."
+  },
+  {
+   "cap": 6,
+   "v": 24,
+   "texto": "El versículo anterior dice que las cuadrillas de Siria no volvieron, y aquí sube todo el ejército. Unos lo entienden como el fin de las incursiones y el comienzo de una guerra abierta; otros recuerdan que las historias de Eliseo no están contadas en orden. Ben Hadad es el rey de Damasco; el de Israel sigue sin nombre."
+  },
+  {
+   "cap": 6,
+   "v": 33,
+   "texto": "El «hijo del homicida» del versículo 32 puede ser el hijo de Acab, que hizo matar a Nabot, o, en un giro hebreo, simplemente este asesino. En el versículo 33, quien habla parece ser el rey, que venía detrás: el capítulo 7 dirá que el rey descendió a Eliseo, y en hebreo mensajero y rey se escriben casi igual."
+  },
+  {
+   "cap": 7,
+   "v": 2,
+   "texto": "El seah es el mismo sato de la zanja del Carmelo, unos 7 litros: en medio de aquella hambre, el precio que anuncia Eliseo parecía imposible. El príncipe en cuya mano se apoyaba el rey era su ayudante de mayor confianza, como Naamán junto a su rey en el capítulo 5."
+  },
+  {
+   "cap": 8,
+   "v": 6,
+   "texto": "Después de siete años fuera, la casa y las tierras de la Sunamita podían haber pasado al rey o a otros. El eunuco es aquí, como Potifar en Génesis, un funcionario de la corte. Que Giezi converse con el rey hace pensar a varios intérpretes que esta escena ocurrió antes de su lepra."
+  },
+  {
+   "cap": 8,
+   "v": 8,
+   "texto": "Primero de Reyes 19 contó que Jehová mandó a Elías ungir a Hazael por rey de Siria, y el texto no dice que lo hiciera; aquí es Eliseo quien se lo anuncia. Y el libro cierra un círculo: en el capítulo 1, un rey de Israel enfermo consultó al dios de Ecrón; ahora un rey arameo enfermo consulta al profeta de Jehová."
+  },
+  {
+   "cap": 8,
+   "v": 13,
+   "texto": "En el versículo 10, como en el cerco de Samaria, los copistas marcaron una lectura distinta de la escrita. Lo escrito dice: Ve, di: no vivirás; lo que indicaron leer, y traduce la de 1909, es: Ve, dile: vivirás. Unos entienden que la enfermedad no lo mataría, pero otra cosa sí; otros, que es una respuesta irónica, como la primera de Micaías a Acab."
+  },
+  {
+   "cap": 8,
+   "v": 15,
+   "texto": "Una inscripción de Salmanasar tercero en una estatua hallada en Asur cuenta este cambio desde fuera: Hadad-ezer, el rey de Damasco de Qarqar, murió, y Hazael, hijo de nadie, como llamaban los asirios a un usurpador, tomó el trono hacia 842 antes de Cristo. El hebreo no dice quién tendió el paño; casi todos entienden que fue Hazael. Más tarde, el profeta Amós anunciará fuego sobre la casa de Hazael."
+  },
+  {
+   "cap": 8,
+   "v": 19,
+   "texto": "La hija de Acab casada con Joram recibirá su nombre en el versículo 26; ese matrimonio selló la paz entre Josafat y Acab de la que habló Primero de Reyes 22. La lámpara es la promesa de Primero de Reyes 11: que David tuviera siempre un descendiente en el trono de Jerusalén."
+  },
+  {
+   "cap": 8,
+   "v": 22,
+   "texto": "Seir son los montes de Edom, y «hasta hoy» quiere decir hasta el tiempo de quien escribió. Libna era una ciudad de la Sefela que Josué 21 contó entre las ciudades de los sacerdotes; su lugar exacto se discute. Segundo de Crónicas 21 dice que se rebeló porque el rey había dejado a Jehová."
+  },
+  {
+   "cap": 8,
+   "v": 26,
+   "texto": "Athalía es Atalía. Aquí se la llama hija de Omri, que era su abuelo: en hebreo, hija puede querer decir descendiente. Como Ocozías y Joram, los hijos de Acab, lleva en el nombre una forma breve de Jehová. Segundo de Crónicas 22 le da a este Ocozías cuarenta y dos años, lo que no puede ser, porque su padre murió a los cuarenta."
+  }
+ ],
+ "pausas": [
+  {
+   "cap": 2,
+   "v": 25,
+   "titulo": "El manto de Elías pasa a Eliseo",
+   "epoca": "Hacia 852 antes de Cristo según la cronología de Thiele, si se sigue el orden del libro; el texto no da el año.",
+   "lugar": "De Gilgal a Betel y a Jericó, y al otro lado del Jordán, frente a Jericó.",
+   "texto": "El camino de este capítulo pasa por los lugares donde empezó, con Josué, la historia de Israel en la tierra. Elías y Eliseo salen de Gilgal, y como desde allí descienden a Betel, en lo alto de la serranía, muchos piensan que no es la Gilgal del Jordán, donde acampó Israel al cruzar el río, sino otra del mismo nombre en los montes; otros prefieren la del Jordán. En Betel, donde Jacob vio la escalera, Jeroboam había puesto uno de sus becerros de oro. De allí bajan a Jericó, más de mil metros más abajo, y luego al río. Tres veces le pide Elías a Eliseo que se quede, y tres veces Eliseo jura que no lo dejará.\n\nEn Betel y en Jericó salen a su encuentro los hijos de los profetas, los grupos que ya conociste en Primero de Reyes 20. Estos capítulos dejan ver cómo vivían: había grupos en Betel, en Jericó y en Gilgal; algunos tenían mujer e hijos; comían juntos y construían su propia casa; y a su maestro podían llamarlo padre, como Eliseo a Elías en este capítulo. Un siglo después, Amós dirá que él no era profeta ni hijo de profeta, y muchos entienden que no había salido de uno de esos grupos. Aquí saben lo que va a pasar, y Eliseo les pide silencio.\n\nJunto al Jordán, Elías golpea las aguas con su manto, el mismo que echó sobre Eliseo cuando lo llamó, y las aguas se apartan, como el mar ante Moisés y el Jordán ante Josué. Elías pasa al lado oriental, la tierra donde murió Moisés, de quien Deuteronomio dice que «ninguno sabe su sepulcro hasta hoy». Lo que Eliseo pide, «las dos partes de tu espíritu», usa en hebreo la expresión de Deuteronomio 21 para la herencia del primogénito, que recibe «dos tantos»: no pide ser el doble que Elías, sino su heredero. Elías responde que es «cosa difícil», quizá porque no está en su mano darlo, y pone una señal: que lo vea partir.\n\nEl texto dice que un carro de fuego con caballos de fuego los apartó, y que Elías subió al cielo «en un torbellino»: la imagen tan conocida de Elías montado en el carro no está exactamente así. Eliseo lo llama «carro de Israel y su gente de á caballo», con el nombre de la fuerza mayor de un ejército de entonces. Rompe sus vestidos como en un duelo, recoge el manto y hace lo mismo que su maestro. De nadie se había dicho algo así desde Enoc, de quien Génesis 5 dice que «desapareció, porque le llevó Dios». Esa partida sin muerte hizo esperar su regreso: el último capítulo de Malaquías anuncia que Dios enviará al profeta Elías antes del día de Jehová, en la cena de la Pascua judía se le sirve una copa y se le abre la puerta, y los evangelios relacionan a Juan el Bautista con Elías y ponen a Elías, junto a Moisés, con Jesús en la transfiguración.\n\nAlrededor de esta despedida hay dos relatos duros. En el capítulo 1, el fuego consume a dos capitanes con sus cincuenta hombres, que cumplían una orden, hasta que el tercero se arrodilla; aquí, los muchachos de Betel que se burlan de Eliseo terminan desgarrados por dos osos. Hay quienes los leen como relatos sobre la autoridad del profeta en un reino cuyo rey consultaba a otro dios: Eliseo bendice en Jericó y maldice en Betel, la ciudad del becerro. Otros no encuentran en el texto una culpa a la medida del castigo, y se quedan con la pregunta. En el evangelio de Lucas, cuando Santiago y Juan quieren hacer bajar fuego del cielo sobre una aldea samaritana que no los recibió, Jesús los reprende, y muchos manuscritos añaden: como hizo Elías. Y el Talmud, en el tratado Sotá, después de buscar la falta de los muchachos, cuenta que Eliseo enfermó tres veces, y que una de esas enfermedades fue por haber lanzado los osos contra ellos.",
+   "preguntas": [
+    "¿Cómo lees los dos relatos duros que rodean esta despedida?"
+   ]
+  },
+  {
+   "cap": 3,
+   "v": 27,
+   "titulo": "Moab, la piedra de Mesa y el muro",
+   "epoca": "Entre 852 y 848 antes de Cristo: Joram ya reina en Israel y Josafat vive todavía.",
+   "lugar": "Moab, al este del mar Muerto, y Kir-hareset, que suele identificarse con Kerak, en Jordania.",
+   "texto": "Moab ocupaba la meseta alta al este del mar Muerto, tierra de ovejas. El texto llama a Mesa «propietario de ganados», con la palabra hebrea que el libro de Amós usa para los pastores de Tecoa y que en los textos de Ugarit designa un oficio ligado a los rebaños; su tributo, corderos y carneros «con sus vellones», es decir, con su lana, era la riqueza de su tierra. Dos veces dice el libro que Moab se rebeló cuando murió Acab, al comienzo del capítulo 1 y aquí.\n\nComo ya escuchaste, la estela de Mesa dice que Omri oprimió a Moab muchos días porque Quemos estaba enojado con su tierra. Lo que sigue en la piedra es la otra cara de este capítulo. Mesa escribe que el hijo de Omri lo sucedió y también dijo: oprimiré a Moab; pero que él vio cumplido su deseo sobre él y sobre su casa, y que Israel pereció para siempre. Dice que Omri se había adueñado de la tierra de Medeba, que Israel la tuvo en los días de Omri y la mitad de los días de su hijo, cuarenta años, y que Quemos la devolvió en días de Mesa. Cuenta que el rey de Israel había fortificado Jahaz y se había quedado allí mientras peleaba contra él, hasta que Quemos lo echó, y que en sus obras de Dibón usó prisioneros de Israel. Es una inscripción de victoria y de construcción: todo lo bueno es obra de su dios.\n\nLas dos versiones no encajan del todo. Según Reyes, la rebelión llegó después de la muerte de Acab; según la piedra, Moab se libró en los días del hijo de Omri, que sería Acab, aunque la palabra puede leerse también hijos. Unos piensan que hijo quiere decir aquí descendiente, y que se trata de Joram, el nieto; otros, que la rebelión empezó en los últimos años de Acab y se completó después; y los cuarenta años parecen una cifra redonda, una generación. La piedra no dice nada de la campaña de los tres reyes, y las inscripciones reales no solían contar sus apuros; el relato de Reyes, por su parte, termina sin que Israel recupere Moab. En lo principal coinciden: Moab quedó libre. Una explicación frecuente es que los reyes dieron el rodeo por Edom para atacar el corazón de Moab desde el sur y evitar las ciudades del norte, que Mesa dice haber fortificado.\n\nKir-hareset, donde se encierra el rey, se suele identificar con Kerak, sobre una colina rodeada de barrancos, donde siglos después los cruzados levantaron un castillo. Allí, cuando ya no puede romper el cerco, el rey toma a su primogénito, el heredero, y lo ofrece en holocausto sobre el muro, a la vista de los sitiadores. La ley de Israel prohibía esa práctica, y Deuteronomio 12 la atribuye a los pueblos vecinos: «aun á sus hijos é hijas quemaban en el fuego á sus dioses». Un texto ritual de Ugarit, de los últimos tiempos de la ciudad, hacia 1200 antes de Cristo, trae una oración para cuando un enemigo ataca las puertas y los muros de la ciudad, con la promesa de ofrecer a Baal un primogénito; si se trata de un niño o de un animal, se discute.\n\nLo más difícil es la frase final: «hubo grande enojo en Israel». La palabra hebrea suele usarse para la ira de Dios, y el texto no dice de quién es el enojo. Unos entienden que es la ira de Quemos, o el miedo de los israelitas a esa ira, y algunos estudiosos piensan que el relato conserva aquí una manera antigua de ver la guerra como un asunto entre dioses. Otros leen la ira de Jehová contra Israel, por una causa que no se nombra. Otros, la indignación o el horror de los hombres ante el sacrificio, que quebró el ánimo de los sitiadores. Y algunos intérpretes han propuesto que el sacrificado fue el hijo del rey de Edom, porque el libro de Amós acusa a Moab de haber quemado los huesos del rey de Edom hasta hacerlos cal. El texto solo dice que se retiraron y volvieron a su tierra.",
+   "preguntas": [
+    "¿Qué te dice que Israel y Moab cuenten la misma guerra de maneras tan distintas?"
+   ]
+  },
+  {
+   "cap": 5,
+   "v": 27,
+   "titulo": "Naamán, un general de Damasco",
+   "epoca": "Probablemente en tiempos de Joram de Israel, entre 852 y 841 antes de Cristo; el texto no nombra al rey ni da el año.",
+   "lugar": "Damasco, capital del reino arameo; Samaria, la casa de Eliseo y el río Jordán.",
+   "texto": "El héroe de este capítulo es un enemigo: el general del rey arameo de Damasco. Damasco era un oasis al pie de los montes del Antilíbano, al borde del desierto, regado por los ríos que Naamán nombra con orgullo: el Abana, que suele identificarse con el Barada, que todavía atraviesa la ciudad, y el Farfar, probablemente el Awaj, un poco más al sur. Con la carta de su rey, Naamán lleva diez talentos de plata, unos 340 kilos, seis mil piezas de oro y diez mudas de ropa de fiesta: un regalo digno de un rey.\n\nEsos años alternaban guerra y alianza. Las «cuadrillas» que se llevaron a la muchacha eran bandas que cruzaban la frontera a robar y a tomar cautivos; pero en Qarqar, como ya escuchaste, Damasco e Israel habían luchado del mismo lado contra Asiria. El texto no dice qué victoria le dio Jehová a Siria por medio de Naamán. Algunos piensan en las guerras contra Asiria, y una tradición judía, que recogen Flavio Josefo y, siglos después, Rashi, lo identifica con el arquero que en Primero de Reyes 22 hirió a Acab «disparando su arco á la ventura». La frase del versículo 1 es atrevida: el Dios de Israel da victorias a los arameos.\n\nLo que la de 1909 llama lepra abarcaba, ya lo viste en Levítico, varias enfermedades de la piel, y en Damasco no apartaba a Naamán de su cargo. El rey de Israel lee la carta como una provocación, porque solo Dios, como dice Deuteronomio 32, hace morir y hace vivir. Naamán, por su parte, esperaba un rito, con el profeta de pie invocando a su Dios y moviendo la mano sobre la llaga, y le ofende que un simple mensajero lo mande a un río pequeño. Al fin se zambulle siete veces, el número que Levítico 14 usa para purificar al leproso.\n\nLo que sigue es una conversión con condiciones. Naamán confiesa que «no hay Dios en toda la tierra, sino en Israel», y pide tierra de Israel para llevársela, porque en aquel mundo cada dios estaba ligado a su tierra, como se dijo a propósito de David en Primero de Samuel 26; Éxodo 20 había mandado hacer un «altar de tierra». Y pide perdón por adelantado: cuando acompañe a su rey al templo de Rimón, tendrá que inclinarse con él. Rimón era un título del mismo Hadad que lleva en su nombre Ben Hadad, y quiere decir el que truena; en Mesopotamia se decía Ramán. Se suele pensar que su templo en Damasco estaba donde después hubo un templo romano de Júpiter y hoy está la gran mezquita de los Omeyas. Eliseo solo responde: «Vete en paz». Judíos y cristianos han discutido si es un permiso o una despedida que no decide nada.\n\nY luego Giezi. Eliseo se negó a cobrar, aunque se acostumbraba llevar un regalo al varón de Dios, como Saúl en Primero de Samuel 9, y se ha leído como una manera de dejar claro que la curación no se compra. Giezi toma la plata con una mentira, y la lepra de Naamán pasa a él «y á tu simiente para siempre»: sale leproso, blanco como la nieve, como María, la hermana de Moisés, en Números 12. Siglos después, en la sinagoga de Nazaret, según Lucas 4, Jesús puso junto a la viuda de Sarepta a Naamán el sirio: en tiempos de Eliseo había muchos leprosos en Israel, y ninguno fue limpiado sino él. Sus oyentes se llenaron de ira.",
+   "preguntas": [
+    "¿Qué te sugiere que el que sale sano sea un general enemigo, y el que sale leproso, el criado del profeta?"
+   ]
+  },
+  {
+   "cap": 7,
+   "v": 20,
+   "titulo": "Hambre en el cerco de Samaria",
+   "epoca": "En los años de Joram, antes de que Hazael reinara en Damasco hacia 842 antes de Cristo; el texto no da la fecha.",
+   "lugar": "Samaria, la capital de Israel, sobre su colina, cercada por el ejército arameo.",
+   "texto": "La colina aislada de Samaria, que ya conoces, con sus laderas empinadas y las murallas de la casa de Omri, no se tomaba fácilmente por asalto: se la rodeaba y se esperaba a que el hambre hiciera el resto. Los precios del versículo 25 lo dicen todo. La cabeza de un asno, un animal que la ley no permitía comer y que casi no tiene carne, se vendía por ochenta siclos de plata, cerca de un kilo; y un cuarto de cabo, alrededor de un tercio de litro, de «estiércol de palomas», por cinco. Los copistas judíos marcaron esa palabra para que en la lectura pública se dijera otra más decente. Unos piensan que era estiércol de verdad, usado como combustible o comido por desesperación; otros, que era el nombre popular de alguna planta o semilla barata.\n\nEn medio del hambre, una mujer le grita al rey: «Salva, rey señor mío». Él cree que pide comida, y le responde con amargura que no tiene nada en el alfolí, el granero, ni en el lagar. Pero ella no pide pan: pide justicia, como quien lleva un pleito al rey. Su historia es de las más terribles de la Biblia, y es lo que Deuteronomio 28 había puesto entre las maldiciones del pacto: «comerás el fruto de tu vientre, la carne de tus hijos y de tus hijas», «en el cerco y en el apuro con que te angustiará tu enemigo». No era solo una amenaza de palabra. Ya oíste que los tratados de Asarhadón nombran la misma maldición, y Asurbanipal, su hijo, cuenta en sus anales que en el largo sitio de Babilonia, a mediados del siglo 7 antes de Cristo, la gente llegó a hacerlo. El libro de Lamentaciones lo dirá de Jerusalén.\n\nMuchos lectores han notado que la escena es el reverso del juicio de Salomón, en Primero de Reyes 3. Allí había dos mujeres, un niño vivo, un rey sabio que descubre a la verdadera madre y una madre que prefiere perder a su hijo antes que verlo morir. Aquí hay dos mujeres, un niño comido y otro escondido, y un rey que no puede hacer nada. El texto no juzga a ninguna de las dos. El rey rompe sus vestidos, y el pueblo ve que debajo lleva saco, la tela áspera del luto y de la penitencia; pero en el mismo momento jura matar a Eliseo. Por qué lo culpa, no se explica: quizá el profeta había aconsejado resistir, quizá el rey lo ve como el responsable de la desgracia, como Acab, que llamó a Elías «el que alborotas á Israel».\n\nLa salida llega por donde nadie la esperaba, con cuatro leprosos que vivían fuera de la puerta, como mandaba Levítico 13: «fuera del real será su morada». Una tradición del Talmud dice que eran Giezi y sus tres hijos, por la lepra que había caído sobre él y su descendencia. Los arameos han huido de noche creyendo oír a los reyes de los hititas y de los egipcios; esos hititas eran, como ya escuchaste en tiempos de David, los reinos neohititas del norte de Siria, como Hamat y Carquemis. Y la palabra de Eliseo se cumple al pie de la letra, también para el oficial que dudó: el narrador lo cuenta dos veces, para que no se pierda.",
+   "preguntas": [
+    "¿Qué piensas de que la noticia que salvó la ciudad la trajeran cuatro leprosos que vivían fuera de ella?"
+   ]
+  }
+ ]
+}

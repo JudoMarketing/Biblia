@@ -26,9 +26,16 @@ async function responder(e, clave) {
   e.waitUntil(bajando);
   // Si el reproductor pide un rango de algo que todavía no está guardado, va a la red para empezar enseguida;
   // el archivo completo se termina de guardar en paralelo para lo que sigue.
-  if (e.request.headers.has("range")) return fetch(e.request).catch(async () => { const g = await bajando; return g ? rango(e.request, g) : Response.error(); });
+  if (e.request.headers.has("range")) return fetch(e.request).then(envolver).catch(async () => { const g = await bajando; return g ? rango(e.request, g) : Response.error(); });
   const guardado = await bajando;
-  return guardado ? rango(e.request, guardado) : fetch(e.request);
+  return guardado ? rango(e.request, guardado) : fetch(e.request).then(envolver);
+}
+
+// Chromium no deja que un mismo audio mezcle respuestas que vienen de la red con respuestas armadas aquí:
+// si el comienzo llegó de la red y un salto se sirve desde la copia guardada, da «data source error» y el
+// salto se pierde. Por eso lo que viene de la red también se entrega como respuesta armada aquí.
+function envolver(r) {
+  return new Response(r.body, { status: r.status, statusText: r.statusText, headers: r.headers });
 }
 
 function guardar(cache, clave) {

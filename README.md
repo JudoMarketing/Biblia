@@ -1,12 +1,12 @@
 # La Biblia en voz alta
 
-Los diez primeros libros de la Biblia completos, de Génesis a 2 Samuel, en la Reina Valera 1909 (dominio público), para escuchar en voz alta. Una voz lee el texto bíblico y otra, la del guía, explica con notas y pausas de contexto histórico. Se publica en https://www.godhome.app.
+Los doce primeros libros de la Biblia completos, de Génesis a 2 Reyes, en la Reina Valera 1909 (dominio público), para escuchar en voz alta. Una voz lee el texto bíblico y otra, la del guía, explica con notas y pausas de contexto histórico. Se publica en https://biblia.godhome.app (y en https://biblia-gilt.vercel.app).
 
-Los diez tienen voz: 48,0 horas de audio.
+Los doce tienen voz: 56,8 horas de audio.
 
 ## Qué hay aquí
 
-- `sitio/`: el website tal como se publica en Vercel (proyecto `biblia` del equipo judomarketing, con los dominios godhome.app y www.godhome.app). Es estático, más una función en `sitio/api/progreso.js` que guarda el avance de cada persona con su número de teléfono.
+- `sitio/`: el website tal como se publica en Vercel (proyecto `biblia` del equipo judomarketing, con el dominio biblia.godhome.app; desde el 28 de noviembre de 2026, godhome.app y www.godhome.app son de otro proyecto, «dios-tiene-la-respuesta»). El DNS de godhome.app está en Cloudflare: biblia.godhome.app es un CNAME hacia Vercel, sin el proxy de Cloudflare. Es estático, más una función en `sitio/api/progreso.js` que guarda el avance de cada persona con su número de teléfono.
 - `fuente/`: todo lo necesario para rehacerlo: el texto (`texto-final.json`), el comentario (`comentario/`), la guía de estilo (`GUIA.md`), la página (`pagina/`), la voz (`voz/`), los scripts (`scripts/`) y las pruebas (`pruebas/`). `fuente/LEEME.md` tiene el detalle.
 
 ## Publicar
