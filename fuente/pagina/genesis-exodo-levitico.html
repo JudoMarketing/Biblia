@@ -853,8 +853,10 @@ dialog::backdrop { background: rgba(15, 8, 3, 0.6); }
   // siguiente, y el reproductor los pide siempre por su dirección. Así se adelanta sin esperar, el capítulo
   // siguiente empieza enseguida y un corte de internet no lo detiene mientras haya audio guardado. Sin service
   // worker, la precarga igual deja el siguiente en la caché del navegador. No se usan copias blob: la política
-  // de seguridad del sitio solo deja reproducir audio del propio sitio (por eso la precarga de antes fallaba).
-  const urlAudio = (id) => `audio/${id}.mp4`;
+  // de seguridad solo deja reproducir audio del propio sitio y de R2 (por eso la precarga de antes fallaba).
+  // El audio está en Cloudflare R2. El nombre de cada archivo viene en contenido.json y cambia cuando cambia el audio.
+  const AUDIO = "https://audio.godhome.app";
+  const urlAudio = (id) => `${AUDIO}/${datos(id).audio.archivo}`;
   let precarga = null;   // { id, control, fallo }: la descarga del capítulo siguiente; fallo, cuándo falló
   let quiereSonar = false; // la persona quiere oír: lo cambian reproducir y pausar, no los cortes de señal
   let posBuena = 0;        // último segundo que sonó bien del capítulo cargado, para retomar desde ahí
@@ -886,7 +888,7 @@ dialog::backdrop { background: rgba(15, 8, 3, 0.6); }
       if (precarga && precarga.id === id) precarga = null;   // ya está bajando lo que ahora suena: que termine
       else soltarPrecarga();
       audio.src = urlAudio(id);
-      audio.dataset.archivo = urlAudio(id).split("/").pop();
+      audio.dataset.archivo = id;
       audio.playbackRate = velocidad;
       claveActual = null;
       metadatos();
@@ -1035,7 +1037,7 @@ dialog::backdrop { background: rgba(15, 8, 3, 0.6); }
     if (!guardadoEntero && cargado && "caches" in window && Date.now() - ultimaConsulta > 4000) {
       ultimaConsulta = Date.now();
       const id = cargado;
-      caches.open("audio-v1").then((c) => c.match(new URL(urlAudio(id), location.href).href)).then((r) => { if (r && cargado === id) { guardadoEntero = true; pintarCarga(); } }).catch(() => {});
+      caches.open("audio-v1").then((c) => c.match(urlAudio(id))).then((r) => { if (r && cargado === id) { guardadoEntero = true; pintarCarga(); } }).catch(() => {});
     }
   }
   audio.addEventListener("progress", pintarCarga);

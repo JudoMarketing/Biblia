@@ -54,7 +54,7 @@ await B.p.screenshot({ path: "shots-biblia3/telefono-aparato2-1440.png" });
 await seguir.click();
 await B.p.waitForTimeout(2000);
 const a = await B.p.evaluate(() => ({ src: window.__audio.dataset.archivo || window.__audio.src.split("/").pop(), t: window.__audio.currentTime }));
-ok(a.src === "GEN-03.mp3" && a.t > 90, `aparato 2 sigue en GEN-03 en ${a.t.toFixed(1)} s`);
+ok(a.src === "GEN-03" && a.t > 90, `aparato 2 sigue en GEN-03 en ${a.t.toFixed(1)} s`);
 // Velocidad en el aparato 2 llega al aparato 1 al volver a abrir.
 await B.p.getByRole("button", { name: "Velocidad de lectura" }).click();
 await B.p.getByRole("button", { name: "Pausar" }).click();
