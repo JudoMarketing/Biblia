@@ -1,6 +1,9 @@
 // Guarda el avance de cada persona (dónde va, capítulos escuchados y velocidad) con su número de teléfono.
 // El número no se guarda: la clave en Redis es un HMAC del número con un secreto que solo tiene el servidor.
 // Necesita en Vercel: Upstash Redis conectado al proyecto (KV_REST_API_URL y KV_REST_API_TOKEN) y PROGRESO_SECRETO.
+// Opcional: BIBLIA_PASO, la misma clave que el proyecto dios-tiene-la-respuesta (ver ipDe).
+
+import { timingSafeEqual } from "node:crypto";
 
 const ID = /^(INTRO(-(GEN|EXO|LEV|NUM|DEU|JOS|JDG|RUT|1SA|2SA|1KI|2KI))?|GEN-(0[1-9]|[1-4]\d|50)|EXO-(0[1-9]|[1-3]\d|40)|LEV-(0[1-9]|1\d|2[0-7])|NUM-(0[1-9]|[12]\d|3[0-6])|DEU-(0[1-9]|[12]\d|3[0-4])|JOS-(0[1-9]|1\d|2[0-4])|JDG-(0[1-9]|1\d|2[01])|RUT-0[1-4]|1SA-(0[1-9]|[12]\d|3[01])|2SA-(0[1-9]|1\d|2[0-4])|1KI-(0[1-9]|1\d|2[0-2])|2KI-(0[1-9]|1\d|2[0-5]))$/;
 const VELOCIDADES = [1, 1.15, 1.3, 1.5, 0.85];
@@ -59,6 +62,19 @@ function unir(a, b) {
   return s;
 }
 
+// La dirección de la persona, para los límites. Desde el 28 de noviembre de 2026 la Biblia también se
+// abre dentro de godshome.app (en /biblia/, que la pide a este proyecto por detrás) y ahí Vercel nos
+// muestra la dirección de godshome, la misma para todos. godshome.app manda la real en x-godshome-ip,
+// firmada con BIBLIA_PASO en x-godshome-paso. Una cabecera sin la clave correcta no cuenta, y sin
+// BIBLIA_PASO se usa la conexión, como siempre.
+function ipDe(request) {
+  const clave = (process.env.BIBLIA_PASO || "").trim();
+  const llega = request.headers.get("x-godshome-paso") || "";
+  const real = (request.headers.get("x-godshome-ip") || "").trim();
+  if (clave && real && llega.length === clave.length && timingSafeEqual(Buffer.from(llega), Buffer.from(clave))) return real;
+  return (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "desconocida";
+}
+
 export async function POST(request) {
   if (!(process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL) || !process.env.PROGRESO_SECRETO)
     return respuesta({ error: "El guardado del avance todavía no está configurado." }, 503);
@@ -70,7 +86,7 @@ export async function POST(request) {
   if (cuerpo.accion !== "leer" && cuerpo.accion !== "guardar") return respuesta({ error: "Acción desconocida." }, 400);
 
   try {
-    const ip = await hmac("ip:" + ((request.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "desconocida"));
+    const ip = await hmac("ip:" + ipDe(request));
     if (!(await dentroDelLimite(`limite:${ip}`, 120, 60))) return respuesta({ error: "Demasiadas peticiones. Espera un minuto." }, 429);
     if (cuerpo.accion === "leer" && !(await dentroDelLimite(`limite-leer:${ip}`, 20, 600)))
       return respuesta({ error: "Demasiados intentos con números distintos. Espera unos minutos." }, 429);
