@@ -15,6 +15,13 @@ Por qué: el sitio pesa unos 790 MB y Vercel limita los archivos estáticos a 1 
 - `R2_ACCESS_KEY_ID` y `R2_SECRET_ACCESS_KEY`: las guarda el usuario en la configuración del entorno, sección Environment variables. Llegan solo a una sesión nueva.
 - Nunca imprimirlas ni escribirlas en archivos, registros o mensajes; comprobarlas solo con `[ -n "$R2_ACCESS_KEY_ID" ]`. Las variables de Vercel no se tocan (el usuario borra de Vercel las dos de R2 que puso allí por error; `PROGRESO_SECRETO` no se toca nunca).
 
+## Estado (26 de diciembre de 2026)
+
+- Hecho: el código del paso 3 y sus pruebas, y `scripts/subir_r2.py` para los pasos 1 y 2 (probado con un S3 simulado).
+- Detenido en el paso 1: con el `R2_ACCOUNT_ID` guardado en el entorno, el endpoint S3 corta la conexión TLS, igual que con un identificador inventado; con el de otra cuenta que sí tiene R2 responde. Hay que corregir ese valor.
+- Falta: subir y comprobar los 351 audios, y volver a armar `sitio/` (`subir_r2.py fuente`, `armar.py fuente --tiempos`, `sitio.py fuente sitio`). Hasta entonces `sitio/` queda como en main. La tarea mensual se cambia al unir el PR.
+- Cambio al diseño: 116 audios (Génesis, Éxodo, Levítico y la introducción general) no tienen huella en `salida/tiempos`; su nombre usa el SHA-1 del archivo.
+
 ## Diseño
 
 - Endpoint S3: `https://$R2_ACCOUNT_ID.r2.cloudflarestorage.com`, región `auto`, con boto3 (`pip install boto3`).

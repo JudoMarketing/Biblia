@@ -17,6 +17,12 @@ SITIO="$(dirname "$B")/sitio"
 export NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt VERCEL_TELEMETRY_DISABLED=1
 v() { "$VERCEL" --token "$VERCEL_TOKEN" --scope "$EQUIPO" "$@"; }
 
+if [ -d "$B/salida/audio" ]; then
+  echo "0. Subir a R2 los audios nuevos (necesita boto3 y las variables R2_*)"
+  python3 -I "$B/scripts/subir_r2.py" "$B" $(cd "$B/salida/audio" && ls *.mp4 | sed 's/\.mp4$//')
+  python3 -I "$B/scripts/armar.py" "$B" --tiempos
+fi
+
 echo "1. Armar el website"
 python3 -I "$B/scripts/sitio.py" "$B" "$SITIO"
 cd "$SITIO"
@@ -44,7 +50,8 @@ for u in "$DOMINIO" "$URL"; do
   codigo="$(curl -s -o /dev/null -w '%{http_code}' "$u/")"
   echo "   $u -> $codigo"
 done
-curl -sI "$DOMINIO/audio/GEN-01.mp4" | grep -iE '^(HTTP|content-type|accept-ranges|cache-control)' | sed 's/^/   /'
+AUDIO="https://audio.godhome.app/$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["archivo"])' "$B/salida/tiempos/GEN-01.json")"
+curl -sI -H "Origin: $DOMINIO" "$AUDIO" | grep -iE '^(HTTP|content-type|accept-ranges|cache-control|access-control-allow-origin)' | sed 's/^/   /'
 curl -sI "$DOMINIO/" | grep -iE '^(content-security-policy|x-robots-tag)' | cut -c1-90 | sed 's/^/   /'
 echo "   api/progreso (número de prueba 202-555-0100):"
 curl -s -X POST "$DOMINIO/api/progreso" -H 'Content-Type: application/json' -d '{"accion":"leer","telefono":"2025550100"}' | sed 's/^/   /'

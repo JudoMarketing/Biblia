@@ -19,8 +19,8 @@ const fallos = [];
 const ok = (c, q) => { console.log((c ? "  ok  " : "  MAL ") + q); if (!c) fallos.push(q); };
 // Hace fallar las cargas del audio que se pida, contando solo las del reproductor (no la precarga).
 let romper = { archivo: null, veces: 0, precarga: false };
-await p.route("**/audio/*", async (r) => {
-  const archivo = r.request().url().split("/").pop();
+await p.route(/\/(INTRO-)?[\w-]+-[0-9a-f]{8}\.mp3$/, async (r) => {
+  const archivo = r.request().url().split("/").pop().replace(/-[0-9a-f]{8}\.mp3$/, "");
   const media = r.request().resourceType() === "media";
   if (archivo === romper.archivo && ((media && romper.veces > 0) || (!media && romper.precarga))) {
     if (media) romper.veces--;
@@ -34,7 +34,7 @@ const esperarSonando = (archivo) => p.waitForFunction((a) => window.__audio.data
 
 await p.goto(BASE + "?corte#GEN-30", { waitUntil: "load" });
 await p.getByRole("button", { name: "Escuchar el capítulo" }).click();
-await esperarSonando("GEN-30.mp3");
+await esperarSonando("GEN-30");
 
 // 1. Pantalla bloqueada: el siguiente sale por su dirección.
 await p.evaluate(() => { window.__audio.currentTime = 12; });
@@ -43,37 +43,37 @@ await alFinal(200);                       // entra en los últimos cinco minutos
 await p.waitForTimeout(2500);
 await p.evaluate(() => { window.__oculto = true; document.dispatchEvent(new Event("visibilitychange")); });
 await alFinal(1);
-await esperarSonando("GEN-31.mp3");
+await esperarSonando("GEN-31");
 let e = await estado();
 ok(!e.blob && !e.aviso.startsWith("Sin señal"), `con la página oculta, GEN-31 suena (${e.archivo})`);
 await p.evaluate(() => { window.__oculto = false; document.dispatchEvent(new Event("visibilitychange")); });
 
 // 3. Las dos primeras cargas de GEN-32 fallan: reintenta y sigue.
-romper = { archivo: "GEN-32.mp3", veces: 2, precarga: true };
+romper = { archivo: "GEN-32", veces: 2, precarga: true };
 await alFinal(1);
 await p.waitForFunction(() => document.getElementById("que-suena").textContent.startsWith("Sin señal. Reintentando"), null, { timeout: 8000 });
 ok(true, "avisa «Sin señal. Reintentando…»");
-await esperarSonando("GEN-32.mp3");
+await esperarSonando("GEN-32");
 ok(romper.veces === 0, "GEN-32 suena después de dos cargas fallidas, sin tocar nada");
 romper = { archivo: null, veces: 0, precarga: false };
 
 // 4. Sin conexión: espera y sigue sola cuando vuelve la señal.
 await ctx.setOffline(true);
 await alFinal(1);
-await p.waitForFunction(() => window.__audio.dataset.archivo === "GEN-33.mp3");
+await p.waitForFunction(() => window.__audio.dataset.archivo === "GEN-33");
 await p.waitForFunction(() => document.getElementById("que-suena").textContent === "Sin señal. Seguirá cuando vuelva", null, { timeout: 20000 }).catch(() => {});
 e = await estado();
 ok(e.aviso === "Sin señal. Seguirá cuando vuelva", `sin conexión avisa que seguirá: «${e.aviso}»`);
 await ctx.setOffline(false);
-await esperarSonando("GEN-33.mp3");
+await esperarSonando("GEN-33");
 ok(true, "vuelve la señal y GEN-33 suena solo");
 
 // 5. Falla al empezar en el versículo 10 de GEN-34: retoma en el 10.
-romper = { archivo: "GEN-34.mp3", veces: 1, precarga: true };
+romper = { archivo: "GEN-34", veces: 1, precarga: true };
 await p.getByRole("button", { name: "Pausar" }).click();
 await p.locator('.pie-cap [data-ir="GEN-34"]').click();
 await p.locator('.v[data-k="v10"]').click();
-await esperarSonando("GEN-34.mp3");
+await esperarSonando("GEN-34");
 await p.waitForTimeout(4500);   // el avance se guarda cada 4 segundos
 e = await estado();
 const t10 = await p.evaluate(() => fetch("contenido.json").then((r) => r.json()).then((c) => c.libros[0].capitulos[33].audio.partes.find((x) => x.clave === "v10").t));

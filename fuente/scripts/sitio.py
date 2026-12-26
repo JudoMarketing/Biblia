@@ -24,6 +24,7 @@ for f in os.listdir(S):
         shutil.rmtree(r) if os.path.isdir(r) else os.remove(r)
 
 NOMBRE = "La Biblia en voz alta"
+AUDIO = "https://audio.godhome.app"   # Cloudflare R2: la misma dirección está en la página y en sw.js
 FONDO, TINTA, CARMESI, ORO = "#2e1d12", "#f4ecd9", "#9c2b1f", "#d9b56c"   # mesa, papel, rúbrica, oro
 
 cuerpo = open(os.path.join(B, "pagina", "genesis-exodo-levitico.html"), encoding="utf8").read()
@@ -82,7 +83,7 @@ for f in sorted(os.listdir(os.path.join(SALIDA, "audio")) if CON_SALIDA else [])
         shutil.copy2(os.path.join(SALIDA, "audio", f), os.path.join(S, "audio", f))
 
 csp = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-       "font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; "
+       "font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' " + AUDIO + "; connect-src 'self' " + AUDIO + "; manifest-src 'self'; worker-src 'self'; "
        "base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'")
 json.dump({
     "headers": [
@@ -113,6 +114,15 @@ sin_tiempos = sorted(f[:-4] for f in os.listdir(os.path.join(S, "audio")) if f.e
 if sin_tiempos:
     sys.exit(f"ERROR: {len(sin_tiempos)} audios sin tiempos en contenido.json ({', '.join(sin_tiempos[:5])}...): "
              "arma el contenido con python3 -I scripts/armar.py <carpeta> --tiempos y vuelve a correr sitio.py")
+
+# Y tiene que estar en R2: subir_r2.py anota su nombre después de subirlo y comprobarlo.
+audios = [x["audio"] for x in [contenido["intro"]] + [y for l in contenido["libros"] for y in [l["intro"] or {}] + l["capitulos"]] if x.get("audio")]
+sin_subir = [a["id"] for a in audios if not a.get("archivo")]
+if sin_subir:
+    sys.exit(f"ERROR: {len(sin_subir)} audios sin subir a R2 ({', '.join(sin_subir[:5])}...): corre python3 -I scripts/subir_r2.py "
+             "<carpeta>, después scripts/armar.py <carpeta> --tiempos, y vuelve a correr sitio.py")
+for f in ("index.html", "sw.js"):
+    assert f'const AUDIO = "{AUDIO}";' in open(os.path.join(S, f), encoding="utf8").read(), f"{f} no usa {AUDIO}"
 
 total = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(S) for f in fs)
 print(f"sitio listo en {S}: {sum(len(fs) for _, _, fs in os.walk(S))} archivos, {total / 1e6:.1f} MB")

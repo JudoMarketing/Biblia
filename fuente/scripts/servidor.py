@@ -1,12 +1,14 @@
-"""Servidor local con Range (como el del artifact) para probar el audio: python3 -I servidor.py <carpeta> <puerto>
+"""Servidor local con Range (como el del artifact) para probar el audio: python3 -I servidor.py <carpeta> <puerto> [orígenes con CORS...]
 
 Si la carpeta tiene vercel.json, manda los mismos encabezados que Vercel (la política de seguridad, la caché),
 para que las pruebas vean lo mismo que el sitio publicado. El tipo de archivo lo pone este servidor.
+Con orígenes, hace de Cloudflare R2: responde CORS solo a esos orígenes, con los encabezados que expone el bucket.
 """
 import os, sys, re, json
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 REGLAS = []
+ORIGENES = sys.argv[3:]
 if os.path.exists(os.path.join(sys.argv[1], "vercel.json")):
     for r in json.load(open(os.path.join(sys.argv[1], "vercel.json"), encoding="utf8")).get("headers", []):
         REGLAS.append((re.compile(r["source"]), [(h["key"], h["value"]) for h in r["headers"] if h["key"].lower() != "content-type"]))
@@ -16,7 +18,16 @@ class Rango(SimpleHTTPRequestHandler):
         for patron, encabezados in REGLAS:
             if patron.fullmatch(ruta):
                 for k, v in encabezados: self.send_header(k, v)
+        if ORIGENES:
+            self.send_header("Vary", "Origin")
+            if self.headers.get("Origin") in ORIGENES:
+                self.send_header("Access-Control-Allow-Origin", self.headers["Origin"])
+                self.send_header("Access-Control-Expose-Headers", "Content-Range,Content-Length,Accept-Ranges,ETag")
+                self.send_header("Access-Control-Allow-Headers", "range")
+                self.send_header("Access-Control-Allow-Methods", "GET, HEAD")
         super().end_headers()
+    def do_OPTIONS(self):
+        self.send_response(204 if self.headers.get("Origin") in ORIGENES else 403); self.end_headers()
     def send_head(self):
         rango = self.headers.get("Range")
         ruta = self.translate_path(self.path)

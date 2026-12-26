@@ -40,7 +40,7 @@ await p.screenshot({ path: `${DIR}/portada-390-noche.png` });
 await p.getByRole("button", { name: "Escuchar desde el principio" }).click();
 await p.waitForTimeout(2500);
 let a = await estadoAudio(p);
-comprobar(a && a.src === "INTRO-GEN.mp3" && !a.pausado && a.t > 0.5, `suena INTRO-GEN.mp3 (${JSON.stringify(a)})`);
+comprobar(a && a.src === "INTRO-GEN" && !a.pausado && a.t > 0.5, `suena INTRO-GEN (${JSON.stringify(a)})`);
 comprobar((await p.locator("#punto-voz").getAttribute("class")).includes("guia"), "el punto del reproductor es el del guía");
 comprobar((await p.locator("#donde").innerText()) === "Introducción a Génesis", `la vista sigue al audio: ${await p.locator("#donde").innerText()}`);
 comprobar(!(await p.getByText("Antes de empezar").count()), "la introducción general ya no está en la página");
@@ -49,7 +49,7 @@ comprobar(!(await p.getByText("Antes de empezar").count()), "la introducción ge
 await p.evaluate(() => { const x = window.__audio; x.currentTime = x.duration - 1.2; });
 await p.waitForTimeout(3500);
 a = await estadoAudio(p);
-comprobar(a.src === "GEN-01.mp3", `después de la introducción de Génesis viene GEN-01 (${a.src})`);
+comprobar(a.src === "GEN-01", `después de la introducción de Génesis viene GEN-01 (${a.src})`);
 comprobar((await p.locator("#donde").innerText()) === "Génesis 1", "la vista muestra Génesis 1");
 await p.waitForTimeout(1500);
 const resaltado = await p.locator(".sonando").getAttribute("data-k");
@@ -101,9 +101,9 @@ for (const [desde, hacia] of [["GEN-50", "INTRO-EXO"], ["EXO-40", "INTRO-LEV"], 
   await p.evaluate(() => { const x = window.__audio; x.currentTime = x.duration - 1.2; });
   await p.waitForTimeout(3500);
   a = await estadoAudio(p);
-  if (hacia && tiene[hacia]) comprobar(a.src === `${hacia}.mp3` && !a.pausado, `${desde} termina y sigue ${hacia} (${a.src})`);
-  else if (hacia) comprobar(a.src === `${desde}.mp3` && a.pausado && (await p.locator("#que-suena").innerText()).includes("todavía sin voz"), `${desde} termina y se detiene: ${hacia} todavía no tiene voz («${await p.locator("#que-suena").innerText()}»)`);
-  else comprobar(a.src === `${desde}.mp3` && a.pausado, `${desde} es el final: se detiene (${a.src}, pausado ${a.pausado})`);
+  if (hacia && tiene[hacia]) comprobar(a.src === `${hacia}` && !a.pausado, `${desde} termina y sigue ${hacia} (${a.src})`);
+  else if (hacia) comprobar(a.src === `${desde}` && a.pausado && (await p.locator("#que-suena").innerText()).includes("todavía sin voz"), `${desde} termina y se detiene: ${hacia} todavía no tiene voz («${await p.locator("#que-suena").innerText()}»)`);
+  else comprobar(a.src === `${desde}` && a.pausado, `${desde} es el final: se detiene (${a.src}, pausado ${a.pausado})`);
 }
 
 // 5b. Los capítulos que terminaron quedan marcados en el índice.
@@ -132,7 +132,7 @@ comprobar((await p.locator(".libro-tarjeta").first().innerText()).includes("escu
 await seguir.click();
 await p.waitForTimeout(2000);
 a = await estadoAudio(p);
-comprobar(a.src === "GEN-03.mp3" && !a.pausado && a.t > 1, `Continuar retoma GEN-03 en ${a.t.toFixed(1)} s`);
+comprobar(a.src === "GEN-03" && !a.pausado && a.t > 1, `Continuar retoma GEN-03 en ${a.t.toFixed(1)} s`);
 const ancho = await p.evaluate(() => document.documentElement.scrollWidth);
 comprobar(ancho <= 390, `sin desborde horizontal a 390 (${ancho})`);
 await ctx.close();
