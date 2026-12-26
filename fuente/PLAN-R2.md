@@ -17,9 +17,9 @@ Por qué: el sitio pesa unos 790 MB y Vercel limita los archivos estáticos a 1 
 
 ## Estado (26 de diciembre de 2026)
 
-- Hecho: el código del paso 3 y sus pruebas, y `scripts/subir_r2.py` para los pasos 1 y 2 (probado con un S3 simulado).
-- Detenido en el paso 1: con el `R2_ACCOUNT_ID` guardado en el entorno, el endpoint S3 corta la conexión TLS, igual que con un identificador inventado; con el de otra cuenta que sí tiene R2 responde. Hay que corregir ese valor.
-- Falta: subir y comprobar los 351 audios, y volver a armar `sitio/` (`subir_r2.py fuente`, `armar.py fuente --tiempos`, `sitio.py fuente sitio`). Hasta entonces `sitio/` queda como en main. La tarea mensual se cambia al unir el PR.
+- Hechos los pasos 1 a 4: los 351 audios están en R2 y cada uno se comprobó en la dirección pública, `sitio/` está armado con los nombres nuevos y todas las pruebas pasan. El PR 13 espera la aprobación del usuario.
+- El `R2_ACCOUNT_ID` que se guardó primero en el entorno era de otra cuenta: el endpoint S3 cortaba la conexión TLS. Si vuelve a pasar, revisar ese valor.
+- Al unir el PR: escuchar en producción, también en un iPhone, y cambiar la tarea mensual para que suba a R2. Después, el paso 5.
 - Cambio al diseño: 116 audios (Génesis, Éxodo, Levítico y la introducción general) no tienen huella en `salida/tiempos`; su nombre usa el SHA-1 del archivo.
 
 ## Diseño
