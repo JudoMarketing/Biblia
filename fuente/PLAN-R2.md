@@ -17,9 +17,10 @@ Por qué: el sitio pesa unos 790 MB y Vercel limita los archivos estáticos a 1 
 
 ## Estado (26 de diciembre de 2026)
 
-- Hechos los pasos 1 a 4: los 351 audios están en R2 y cada uno se comprobó en la dirección pública, `sitio/` está armado con los nombres nuevos y todas las pruebas pasan. El PR 13 espera la aprobación del usuario.
-- El `R2_ACCOUNT_ID` que se guardó primero en el entorno era de otra cuenta: el endpoint S3 cortaba la conexión TLS. Si vuelve a pasar, revisar ese valor.
-- Al unir el PR: escuchar en producción, también en un iPhone, y cambiar la tarea mensual para que suba a R2. Después, el paso 5.
+- Pasos 1 a 4 hechos: el PR 13 está en producción y el usuario comprobó que suena bien en un iPhone.
+- Paso 5: el segundo PR saca `sitio/audio` (de 789 MB a 3,6 MB). Antes se bajaron de R2 los 351 audios enteros y son iguales byte por byte a los del repositorio. Las herramientas ya no miran `sitio/audio`: un audio cuenta como grabado si `salida/tiempos` tiene su nombre en R2.
+- La tarea mensual se volvió a crear con los pasos de R2.
+- El `R2_ACCOUNT_ID` que se guardó primero en el entorno no servía: el endpoint S3 cortaba la conexión TLS. Si vuelve a pasar, revisar ese valor.
 - Cambio al diseño: 116 audios (Génesis, Éxodo, Levítico y la introducción general) no tienen huella en `salida/tiempos`; su nombre usa el SHA-1 del archivo.
 
 ## Diseño

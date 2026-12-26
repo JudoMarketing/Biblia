@@ -3,15 +3,15 @@
   python3 -I fuente/pruebas/preparar.py sitio <carpeta de prueba>
 
 Copia la página, contenido.json, el manifiesto, los íconos, el service worker y vercel.json (el servidor de prueba
-manda los mismos encabezados que Vercel, con la política de seguridad); pasa cada audio .mp4 a .mp3 (solo los que faltan
-o cambiaron) en <carpeta de prueba>/r2, con el nombre que tiene en R2, y cambia https://audio.godhome.app por el servidor
+manda los mismos encabezados que Vercel, con la política de seguridad); toma cada audio de fuente/salida/audio o, si no
+está, lo baja de R2; pasa cada audio .mp4 a .mp3 (solo los que faltan) en <carpeta de prueba>/r2, con el nombre que tiene en R2, y cambia https://audio.godhome.app por el servidor
 de prueba 8805, que hace de R2 con CORS. Después, desde fuente/pruebas (con npm install hecho):
   python3 -I ../scripts/servidor.py <carpeta de prueba> 8801 &
   python3 -I ../scripts/servidor.py <carpeta de prueba>/r2 8805 http://127.0.0.1:8801 http://127.0.0.1:8802 &
   KV_REST_API_URL=http://127.0.0.1:8803 KV_REST_API_TOKEN=prueba PROGRESO_SECRETO=secreto-solo-de-prueba node servidor-prueba.mjs ../../sitio/api/progreso.js
 y en otra terminal: node biblia-3.mjs, node libro.mjs (8802), node avance.mjs, node salto.mjs, node biblia-volver.mjs.
 """
-import sys, os, shutil, json
+import sys, os, io, shutil, json, urllib.request
 from multiprocessing import Pool
 import numpy as np, av, lameenc
 
@@ -21,9 +21,12 @@ os.makedirs(os.path.join(PRUEBA, "r2"), exist_ok=True)
 
 def a_mp3(audio):
     ide, archivo = audio
-    origen = os.path.join(SITIO, "audio", ide + ".mp4")
+    local = os.path.join(SITIO, "..", "fuente", "salida", "audio", ide + ".mp4")
     destino = os.path.join(PRUEBA, "r2", archivo[:-4] + ".mp3")
-    if os.path.exists(destino) and os.path.getmtime(destino) >= os.path.getmtime(origen): return 0
+    if os.path.exists(destino): return 0   # el nombre cambia cuando cambia el audio
+    if os.path.exists(local): origen = local
+    else:
+        with urllib.request.urlopen(urllib.request.Request(f"{R2}/{archivo}", headers={"User-Agent": "Mozilla/5.0"}), timeout=120) as r: origen = io.BytesIO(r.read())
     with av.open(origen) as f:
         pcm = np.concatenate([fr.to_ndarray().reshape(-1) for fr in f.decode(audio=0)])
         sr = f.streams.audio[0].rate

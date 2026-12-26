@@ -6,7 +6,7 @@ Los doce tienen voz: 56,8 horas de audio.
 
 ## Qué hay aquí
 
-- `sitio/`: el website tal como se publica en Vercel (proyecto `biblia` del equipo judomarketing, con el dominio biblia.godhome.app; desde el 28 de noviembre de 2026, godhome.app y www.godhome.app son de otro proyecto, «dios-tiene-la-respuesta»). El DNS de godhome.app está en Cloudflare: biblia.godhome.app es un CNAME hacia Vercel, sin el proxy de Cloudflare. El audio se sirve desde Cloudflare R2, en https://audio.godhome.app; por ahora `sitio/audio` lo conserva también como respaldo. Es estático, más una función en `sitio/api/progreso.js` que guarda el avance de cada persona con su número de teléfono.
+- `sitio/`: el website tal como se publica en Vercel (proyecto `biblia` del equipo judomarketing, con el dominio biblia.godhome.app; desde el 28 de noviembre de 2026, godhome.app y www.godhome.app son de otro proyecto, «dios-tiene-la-respuesta»). El DNS de godhome.app está en Cloudflare: biblia.godhome.app es un CNAME hacia Vercel, sin el proxy de Cloudflare. El audio se sirve desde Cloudflare R2, en https://audio.godhome.app y no está en el repositorio. Es estático, más una función en `sitio/api/progreso.js` que guarda el avance de cada persona con su número de teléfono.
 - `fuente/`: todo lo necesario para rehacerlo: el texto (`texto-final.json`), el comentario (`comentario/`), la guía de estilo (`GUIA.md`), la página (`pagina/`), la voz (`voz/`), los scripts (`scripts/`) y las pruebas (`pruebas/`). `fuente/LEEME.md` tiene el detalle.
 
 ## Publicar
@@ -26,7 +26,7 @@ Edita `fuente/pagina/genesis-exodo-levitico.html` y vuelve a armar el sitio desd
 python3 -I fuente/scripts/sitio.py fuente sitio
 ```
 
-Conserva los audios y `contenido.json` que ya están en `sitio/`. Para rehacer el audio hace falta la clave de Google Cloud Text-to-Speech en `GOOGLE_TTS_API_KEY` (ver `fuente/LEEME.md`); la clave nunca va al repositorio.
+Conserva el `contenido.json` que ya está en `sitio/`. Para rehacer el audio hace falta la clave de Google Cloud Text-to-Speech en `GOOGLE_TTS_API_KEY` (ver `fuente/LEEME.md`); la clave nunca va al repositorio.
 
 ## Seguridad
 

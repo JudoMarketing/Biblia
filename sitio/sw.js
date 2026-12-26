@@ -1,8 +1,8 @@
 // Carga adelantada del audio, como en YouTube. Guarda completos el capítulo que suena y el siguiente, y los
 // entrega por partes (rangos de bytes, que Safari exige para el audio): así se adelanta sin esperar, el
 // capítulo siguiente empieza enseguida y un corte de internet no detiene lo que ya está guardado.
-// Solo atiende los pedidos de audio: los de Cloudflare R2 (AUDIO) y los de audio/ del propio sitio. La página, el
-// contenido y el avance van siempre a la red.
+// Solo atiende los pedidos de audio, que está en Cloudflare R2 (AUDIO). La página, el contenido y el avance van
+// siempre a la red.
 const AUDIO = "https://audio.godhome.app";
 const CACHE = "audio-v1";
 const MAXIMO = 6;   // archivos guardados a la vez: unos 25 MB como mucho
@@ -16,8 +16,7 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
 
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
-  const esAudio = url.origin === AUDIO ? /^\/[\w-]+\.(mp4|mp3)$/ : url.origin === self.location.origin ? /\/audio\/[\w-]+\.(mp4|mp3)$/ : null;
-  if (e.request.method !== "GET" || !esAudio || !esAudio.test(url.pathname)) return;
+  if (e.request.method !== "GET" || url.origin !== AUDIO || !/^\/[\w-]+\.(mp4|mp3)$/.test(url.pathname)) return;
   e.respondWith(responder(e, url.origin + url.pathname));
 });
 
