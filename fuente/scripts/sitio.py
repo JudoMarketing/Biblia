@@ -2,24 +2,21 @@
 
   python3 -I scripts/sitio.py fuente sitio      (desde la raíz del repositorio)
 
-Toma pagina/genesis-exodo-levitico.html, salida/contenido.json y salida/audio/*.mp4. Si no hay salida/ (no está en
-el repositorio porque se rehace con voz/generar.py), conserva el contenido.json y los audios que ya tiene sitio/,
-así un cambio en la página no obliga a volver a generar el audio. Agrega lo que el artifact
+Toma pagina/genesis-exodo-levitico.html y salida/contenido.json; si no está (no va en el repositorio), conserva el
+contenido.json que ya tiene sitio/. El audio no va en el sitio: está en Cloudflare R2 (scripts/subir_r2.py), y aquí
+solo se comprueba que contenido.json nombre todos los audios subidos. Agrega lo que el artifact
 ponía solo (doctype, charset, viewport, reset) y lo que necesita una web propia: manifiesto para instalarla en el
 teléfono, íconos para la pantalla bloqueada y vercel.json con encabezados de seguridad y de caché.
 """
-import json, os, shutil, sys
+import glob, json, os, shutil, sys
 from PIL import Image, ImageDraw
 
 B = sys.argv[1]
 S = sys.argv[2]
 SALIDA = os.path.join(B, "salida")
-CON_SALIDA = os.path.isdir(os.path.join(SALIDA, "audio"))
-# Los audios que ya están en el sitio nunca se borran: los de salida/audio se agregan o reemplazan encima.
-# Así, generar solo los libros nuevos no hace perder los anteriores.
-os.makedirs(os.path.join(S, "audio"), exist_ok=True)
+os.makedirs(S, exist_ok=True)
 for f in os.listdir(S):
-    if f not in ("audio", "contenido.json"):
+    if f != "contenido.json":
         r = os.path.join(S, f)
         shutil.rmtree(r) if os.path.isdir(r) else os.remove(r)
 
@@ -78,12 +75,9 @@ os.makedirs(os.path.join(S, "api"))
 shutil.copy(os.path.join(B, "sitio-api", "progreso.js"), os.path.join(S, "api", "progreso.js"))
 shutil.copy(os.path.join(B, "pagina", "sw.js"), os.path.join(S, "sw.js"))   # carga adelantada del audio
 json.dump({"name": "biblia-gel", "private": True, "type": "module"}, open(os.path.join(S, "package.json"), "w"), indent=1)
-for f in sorted(os.listdir(os.path.join(SALIDA, "audio")) if CON_SALIDA else []):
-    if f.endswith(".mp4"):
-        shutil.copy2(os.path.join(SALIDA, "audio", f), os.path.join(S, "audio", f))
 
 csp = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-       "font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' " + AUDIO + "; connect-src 'self' " + AUDIO + "; manifest-src 'self'; worker-src 'self'; "
+       "font-src https://fonts.gstatic.com; img-src 'self' data:; media-src " + AUDIO + "; connect-src 'self' " + AUDIO + "; manifest-src 'self'; worker-src 'self'; "
        "base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'")
 json.dump({
     "headers": [
@@ -94,33 +88,24 @@ json.dump({
             {"key": "X-Frame-Options", "value": "DENY"},
             {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()"},
             {"key": "X-Robots-Tag", "value": "noindex, nofollow"}]},
-        {"source": "/audio/(.*)", "headers": [
-            {"key": "Content-Type", "value": "audio/mp4"},
-            {"key": "Cache-Control", "value": "public, max-age=604800"}]},
         {"source": "/contenido.json", "headers": [{"key": "Cache-Control", "value": "public, max-age=0, must-revalidate"}]},
         {"source": "/sw.js", "headers": [{"key": "Cache-Control", "value": "no-cache"}]},
     ]
 }, open(os.path.join(S, "vercel.json"), "w", encoding="utf8"), indent=1)
 open(os.path.join(S, "robots.txt"), "w").write("User-agent: *\nDisallow: /\n")
 
-# Cada audio del sitio tiene que tener sus tiempos en contenido.json; si no, la página no ofrece escucharlo.
-# Pasa si se arma el contenido sin --tiempos (python3 -I scripts/armar.py <carpeta> --tiempos).
+# contenido.json tiene que traer todos los audios grabados y con su nombre en R2; si no, la página no ofrece escucharlos.
 contenido = json.load(open(os.path.join(S, "contenido.json"), encoding="utf8"))
-con_tiempos = {"INTRO"} if contenido["intro"].get("audio") else set()
-for l in contenido["libros"]:
-    if l["intro"] and l["intro"].get("audio"): con_tiempos.add(f"INTRO-{l['id']}")
-    con_tiempos |= {f"{l['id']}-{c['n']:02d}" for c in l["capitulos"] if c.get("audio")}
-sin_tiempos = sorted(f[:-4] for f in os.listdir(os.path.join(S, "audio")) if f.endswith(".mp4") and f[:-4] not in con_tiempos)
-if sin_tiempos:
-    sys.exit(f"ERROR: {len(sin_tiempos)} audios sin tiempos en contenido.json ({', '.join(sin_tiempos[:5])}...): "
-             "arma el contenido con python3 -I scripts/armar.py <carpeta> --tiempos y vuelve a correr sitio.py")
-
-# Y tiene que estar en R2: subir_r2.py anota su nombre después de subirlo y comprobarlo.
-audios = [x["audio"] for x in [contenido["intro"]] + [y for l in contenido["libros"] for y in [l["intro"] or {}] + l["capitulos"]] if x.get("audio")]
-sin_subir = [a["id"] for a in audios if not a.get("archivo")]
+audios = {x["audio"]["id"]: x["audio"].get("archivo") for x in [contenido["intro"]] + [y for l in contenido["libros"] for y in [l["intro"] or {}] + l["capitulos"]] if x.get("audio")}
+tiempos = {t["id"]: t.get("archivo") for t in (json.load(open(f, encoding="utf8")) for f in glob.glob(os.path.join(SALIDA, "tiempos", "*.json")))}
+sin_subir = sorted(i for i, archivo in {**audios, **tiempos}.items() if not archivo)
 if sin_subir:
     sys.exit(f"ERROR: {len(sin_subir)} audios sin subir a R2 ({', '.join(sin_subir[:5])}...): corre python3 -I scripts/subir_r2.py "
              "<carpeta>, después scripts/armar.py <carpeta> --tiempos, y vuelve a correr sitio.py")
+distintos = sorted(i for i in audios.keys() | tiempos.keys() if audios.get(i) != tiempos.get(i))
+if distintos:
+    sys.exit(f"ERROR: contenido.json no coincide con salida/tiempos en {len(distintos)} audios ({', '.join(distintos[:5])}...): "
+             "arma el contenido con python3 -I scripts/armar.py <carpeta> --tiempos y vuelve a correr sitio.py")
 for f in ("index.html", "sw.js"):
     assert f'const AUDIO = "{AUDIO}";' in open(os.path.join(S, f), encoding="utf8").read(), f"{f} no usa {AUDIO}"
 

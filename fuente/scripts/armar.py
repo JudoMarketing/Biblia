@@ -57,7 +57,9 @@ contenido = {"intro": intro_general, "libros": libros, "correcciones": json.load
 if "--tiempos" in sys.argv:
     def tiempos(ide):
         f = f"{B}/salida/tiempos/{ide}.json"
-        return json.load(open(f, encoding="utf8")) if os.path.exists(f) else None
+        if not os.path.exists(f): return None
+        t = json.load(open(f, encoding="utf8"))
+        return {k: v for k, v in t.items() if k not in ("bytes", "md5")}   # esos dos son para subir_r2.py, no para la página
     contenido["intro"]["audio"] = tiempos("INTRO")
     for l in libros:
         if l["intro"]: l["intro"]["audio"] = tiempos(f"INTRO-{l['id']}")

@@ -853,7 +853,7 @@ dialog::backdrop { background: rgba(15, 8, 3, 0.6); }
   // siguiente, y el reproductor los pide siempre por su dirección. Así se adelanta sin esperar, el capítulo
   // siguiente empieza enseguida y un corte de internet no lo detiene mientras haya audio guardado. Sin service
   // worker, la precarga igual deja el siguiente en la caché del navegador. No se usan copias blob: la política
-  // de seguridad solo deja reproducir audio del propio sitio y de R2 (por eso la precarga de antes fallaba).
+  // de seguridad solo deja reproducir el audio de R2 (por eso la precarga de antes fallaba).
   // El audio está en Cloudflare R2. El nombre de cada archivo viene en contenido.json y cambia cuando cambia el audio.
   const AUDIO = "https://audio.godhome.app";
   const urlAudio = (id) => `${AUDIO}/${datos(id).audio.archivo}`;

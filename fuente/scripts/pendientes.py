@@ -15,8 +15,7 @@ sys.path.insert(0, os.path.join(B, "voz"))
 import generar as g   # mismas cuentas, mismas voces y la misma caché que al generar
 
 trabajos = json.load(open(os.path.join(B, "salida", "trabajos.json"), encoding="utf8"))
-SITIO = os.path.join(B, "..", "sitio", "audio")
-tiene_audio = lambda i: os.path.exists(os.path.join(SITIO, f"{i}.mp4")) or os.path.exists(os.path.join(B, "salida", "audio", f"{i}.mp4"))
+tiene_audio = g.tiene_audio
 
 def cambiado(t):
     try: guardada = json.load(open(os.path.join(B, "salida", "tiempos", f"{t['id']}.json"), encoding="utf8")).get("huella")

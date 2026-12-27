@@ -139,6 +139,12 @@ def generar(trabajo):
 
 VOCES = {"biblia": VOZ_BIBLIA, "guia": VOZ_GUIA}
 
+def tiene_audio(ide):
+    """Ya grabado: está en salida/audio, o subido a R2 (scripts/subir_r2.py anota «archivo» en sus tiempos)."""
+    if os.path.exists(os.path.join(B, "salida", "audio", f"{ide}.mp4")): return True
+    try: return bool(json.load(open(os.path.join(B, "salida", "tiempos", f"{ide}.json"), encoding="utf8")).get("archivo"))
+    except FileNotFoundError: return False
+
 def por_pedir(lista):
     """Caracteres que habría que pedirle a Google: todo lo que no está en la caché (cada texto, una vez)."""
     vistos, n = set(), 0
@@ -185,8 +191,8 @@ if __name__ == "__main__":
                     print(f"  {i}/{len(textos)} · {total/3600:.2f} h de lectura", flush=True)
         sys.exit(0)
     pedidos = set(sys.argv[2:])
-    # Ya hecho: en salida/audio o publicado en el sitio (../sitio/audio). Sin ids, solo se genera lo que falta.
-    hechos = lambda t: any(os.path.exists(os.path.join(d, f"{t['id']}.mp4")) for d in (os.path.join(B, "salida", "audio"), os.path.join(B, "..", "sitio", "audio")))
+    # Sin ids, solo se genera lo que falta.
+    hechos = lambda t: tiene_audio(t["id"])
     lista = [t for t in trabajos if (t["id"] in pedidos if pedidos else not hechos(t))]
     os.environ.setdefault("OMP_NUM_THREADS", "1")
     mes, falta = mes_google(), por_pedir(lista)

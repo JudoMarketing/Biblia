@@ -4,12 +4,13 @@
   python3 -I scripts/subir_r2.py <carpeta fuente> --comprobar   (no sube ni anota nada: solo revisa lo ya anotado)
 
 Necesita boto3 y R2_ACCOUNT_ID, R2_BUCKET, R2_ACCESS_KEY_ID y R2_SECRET_ACCESS_KEY (nunca se imprimen).
-El audio sale de salida/audio si está ahí; si no, de ../sitio/audio.
+El audio sale de salida/audio, donde lo deja voz/generar.py. El repositorio no guarda los .mp4: de los que no están ahí
+se comprueba que lo publicado en R2 siga siendo lo que se subió, con el tamaño y el MD5 anotados.
 
 Nombre: <id>-<huella8>.mp4, con la huella de salida/tiempos/<id>.json. Los audios grabados antes de que existiera esa
 huella llevan en su lugar los 8 primeros caracteres del SHA-1 del archivo. Como se guardan en caché para siempre, un
 nombre publicado no se sobrescribe nunca: si ya existe con otro contenido, se detiene y lo dice.
-El nombre se anota en salida/tiempos/<id>.json («archivo») solo después de comprobarlo en la dirección pública. Después
+El nombre, el tamaño y el MD5 se anotan en salida/tiempos/<id>.json («archivo», «bytes», «md5») solo después de comprobarlo en la dirección pública. Después
 hay que correr armar.py --tiempos y sitio.py, que se niega a armar el sitio si a algún audio le falta el nombre.
 """
 import sys, os, json, glob, hashlib, base64, urllib.request, urllib.error
@@ -20,9 +21,8 @@ ORIGEN = "https://biblia.godhome.app"
 TIPO, CACHE = "audio/mp4", "public, max-age=31536000, immutable"
 
 def ruta_audio(B, ide):
-    for d in (os.path.join(B, "salida", "audio"), os.path.join(B, "..", "sitio", "audio")):
-        r = os.path.join(d, f"{ide}.mp4")
-        if os.path.exists(r): return r
+    r = os.path.join(B, "salida", "audio", f"{ide}.mp4")
+    return r if os.path.exists(r) else None
 
 def nombre(tiempos, datos):
     return f"{tiempos['id']}-{(tiempos.get('huella') or hashlib.sha1(datos).hexdigest())[:8]}.mp4"
@@ -50,9 +50,9 @@ def subir(s3, archivo, datos):
                   ContentMD5=base64.b64encode(md5.digest()).decode())
     return True
 
-def comprobar(archivo, datos):
-    """Pide un rango como lo hace el sitio y revisa tamaño, tipo, caché, contenido y CORS. Devuelve lo que está mal."""
-    fin = min(len(datos), 1000) - 1
+def comprobar(archivo, tam, md5):
+    """Pide un rango como lo hace el sitio y revisa tamaño, tipo, caché, MD5 y CORS. Devuelve lo que está mal."""
+    fin = min(tam, 1000) - 1
     req = urllib.request.Request(f"{PUBLICO}/{archivo}", headers={"Origin": ORIGEN, "Range": f"bytes=0-{fin}", "User-Agent": "Mozilla/5.0"})
     try:
         with urllib.request.urlopen(req, timeout=60) as r: codigo, h, cuerpo = r.status, r.headers, r.read()
@@ -61,9 +61,9 @@ def comprobar(archivo, datos):
     expuestos = {x.strip().lower() for x in (h.get("Access-Control-Expose-Headers") or "").split(",")}
     pruebas = [
         (codigo == 206, f"código {codigo}, no 206"),
-        (h.get("Content-Range") == f"bytes 0-{fin}/{len(datos)}", f"rango o tamaño: {h.get('Content-Range')}"),
-        (cuerpo == datos[:fin + 1], "el comienzo no coincide"),
-        ((h.get("ETag") or "").removeprefix("W/").strip('"') == hashlib.md5(datos).hexdigest(), f"la huella MD5 no coincide: {h.get('ETag')}"),
+        (h.get("Content-Range") == f"bytes 0-{fin}/{tam}", f"rango o tamaño: {h.get('Content-Range')}"),
+        (len(cuerpo) == fin + 1, f"llegaron {len(cuerpo)} bytes"),
+        ((h.get("ETag") or "").removeprefix("W/").strip('"') == md5, f"la huella MD5 no coincide: {h.get('ETag')}"),
         (h.get("Content-Type") == TIPO, f"tipo {h.get('Content-Type')}"),
         (h.get("Cache-Control") == CACHE, f"caché {h.get('Cache-Control')}"),
         (h.get("Access-Control-Allow-Origin") == ORIGEN, f"CORS {h.get('Access-Control-Allow-Origin')}"),
@@ -81,16 +81,20 @@ if __name__ == "__main__":
             ruta_t = os.path.join(B, "salida", "tiempos", f"{ide}.json")
             t = json.load(open(ruta_t, encoding="utf8"))
             ruta = ruta_audio(B, ide)
-            if not ruta: return ide, False, ["no encuentro el .mp4"]
+            if not ruta:   # ya subido antes: se revisa contra lo anotado, y con las claves también el bucket
+                if not all(t.get(k) for k in ("archivo", "bytes", "md5")): return ide, False, ["sin subir, y no está en salida/audio"]
+                if s3:
+                    r = s3.head_object(Bucket=os.environ["R2_BUCKET"], Key=t["archivo"])
+                    if (r["ContentLength"], r["ETag"].strip('"')) != (t["bytes"], t["md5"]): return ide, False, ["en el bucket no está lo que se subió"]
+                return ide, False, comprobar(t["archivo"], t["bytes"], t["md5"])
             datos = open(ruta, "rb").read()
-            archivo = nombre(t, datos)
-            if solo_comprobar:
-                if t.get("archivo") != archivo: return ide, False, [f"anotado {t.get('archivo')}, le toca {archivo}"]
-                return ide, False, comprobar(archivo, datos)
-            nuevo = subir(s3, archivo, datos)
-            mal = comprobar(archivo, datos)
-            if not mal and t.get("archivo") != archivo:
-                t["archivo"] = archivo
+            nota = {"archivo": nombre(t, datos), "bytes": len(datos), "md5": hashlib.md5(datos).hexdigest()}
+            anotado = all(t.get(k) == v for k, v in nota.items())
+            if solo_comprobar and not anotado: return ide, False, [f"{nota['archivo']} no está anotado: falta subirlo"]
+            nuevo = not solo_comprobar and subir(s3, nota["archivo"], datos)
+            mal = comprobar(nota["archivo"], nota["bytes"], nota["md5"])
+            if not mal and not anotado:
+                t.update(nota)
                 with open(ruta_t + ".tmp", "w", encoding="utf8") as f: json.dump(t, f, ensure_ascii=False)
                 os.replace(ruta_t + ".tmp", ruta_t)
             return ide, nuevo, mal
